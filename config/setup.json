@@ -1,0 +1,11 @@
+{
+  "version": "1.00",
+  "target_repo": "soarsmu/BugsInPy",
+  "selected_bug": "TBD",
+  "agent_framework": "langgraph",
+  "obsidian_vault_path": "obsidian/",
+  "artifacts_path": "artifacts/",
+  "reports_path": "reports/",
+  "data_path": "data/",
+  "mode": "graph_guided"
+}
