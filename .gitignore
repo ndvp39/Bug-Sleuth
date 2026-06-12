@@ -34,5 +34,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Data (large cloned repos)
-data/
+# Data (large cloned repos — keep directory itself, ignore contents)
+data/*
+!data/.gitkeep

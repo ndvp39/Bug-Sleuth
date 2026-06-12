@@ -14,18 +14,18 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 0.1 | Initialize project directory and `git init` | Both | Critical | [~] | Git repository exists with initial commit |
-| 0.2 | Create `pyproject.toml` with project metadata and dependencies | Both | Critical | [~] | `uv sync` runs successfully; `uv.lock` committed |
-| 0.3 | Create `.env-example` with all required placeholder keys | Both | Critical | [~] | File exists; `.env` is git-ignored |
-| 0.4 | Create `.gitignore` (includes `.env`, `*.pem`, `*.key`, `credentials.json`) | Both | Critical | [~] | `.gitignore` committed |
-| 0.5 | Set up Docker environment for BugsInPy target codebase | Both | Critical | [ ] | Docker container runs BugsInPy without dependency errors |
-| 0.6 | Select one specific small-to-medium bug from BugsInPy | Both | Critical | [ ] | Bug ID documented in `config/setup.json` and `README.md` with justification |
-| 0.7 | Create full project directory structure per `PLAN.md §5` | Both | Critical | [~] | All directories exist; `__init__.py` files present |
-| 0.8 | Create `config/setup.json` (version 1.00) | Both | Critical | [~] | File valid JSON; version field present |
-| 0.9 | Create `config/rate_limits.json` (version 1.00) | Both | Critical | [~] | File valid JSON; version field present |
-| 0.10 | Create `config/logging_config.json` | Both | High | [~] | File valid JSON |
-| 0.11 | Create `src/ex04/shared/version.py` with version `1.00` | Both | Critical | [~] | `__version__ = "1.00"` defined |
-| 0.12 | Create `src/ex04/constants.py` | Both | High | [~] | All immutable constants defined here, not in source files |
+| 0.1 | Initialize project directory and `git init` | Both | Critical | [x] | Git repository exists with initial commit |
+| 0.2 | Create `pyproject.toml` with project metadata and dependencies | Both | Critical | [x] | `uv sync` runs successfully; `uv.lock` committed |
+| 0.3 | Create `.env-example` with all required placeholder keys | Both | Critical | [x] | File exists; `.env` is git-ignored |
+| 0.4 | Create `.gitignore` (includes `.env`, `*.pem`, `*.key`, `credentials.json`) | Both | Critical | [x] | `.gitignore` committed |
+| 0.5 | Set up Docker environment for BugsInPy target codebase | Both | Critical | [x] | Docker container runs BugsInPy without dependency errors |
+| 0.6 | Select one specific small-to-medium bug from BugsInPy | Both | Critical | [x] | Bug ID documented in `config/setup.json` and `README.md` with justification |
+| 0.7 | Create full project directory structure per `PLAN.md §5` | Both | Critical | [x] | All directories exist; `__init__.py` files present |
+| 0.8 | Create `config/setup.json` (version 1.00) | Both | Critical | [x] | File valid JSON; version field present |
+| 0.9 | Create `config/rate_limits.json` (version 1.00) | Both | Critical | [x] | File valid JSON; version field present |
+| 0.10 | Create `config/logging_config.json` | Both | High | [x] | File valid JSON |
+| 0.11 | Create `src/ex04/shared/version.py` with version `1.00` | Both | Critical | [x] | `__version__ = "1.00"` defined |
+| 0.12 | Create `src/ex04/constants.py` | Both | High | [x] | All immutable constants defined here, not in source files |
 
 ---
 
