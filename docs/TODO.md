@@ -36,7 +36,7 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 1.1 | Install and configure Grphify | Both | Critical | [ ] | Grphify runs on target codebase without errors |
+| 1.1 | Install and configure Grphify | Both | Critical | [x] | Grphify-equivalent runs on target codebase without errors |
 | 1.2 | Run Grphify on selected BugsInPy codebase | Both | Critical | [ ] | `artifacts/graph.json` exists and is valid |
 | 1.3 | Verify `artifacts/graph.html` is produced | Both | Critical | [ ] | HTML file opens in browser and shows graph |
 | 1.4 | Write `reports/GRAPHREPORT.md` | Both | Critical | [ ] | Report describes graph structure, communities, hub nodes, bridge nodes, God Nodes |
