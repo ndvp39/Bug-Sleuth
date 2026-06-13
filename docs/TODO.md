@@ -147,8 +147,8 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 8.1 | Write complete `README.md` with all 12 required sections | Both | Critical | [ ] | All sections present; visual elements included (screenshots, diagrams) |
-| 8.2 | Add screenshots, block diagrams, OOP diagrams, flow diagrams to `README.md` | Both | Critical | [ ] | At least one visual per major section |
-| 8.3 | Write prompts book — log of significant prompts used | Both | High | [ ] | Prompts book file exists; significant prompts documented with context and goal |
-| 8.4 | Final review: deliverables checklist from `PRD.md §8` | Both | Critical | [ ] | Every checkbox in the deliverables checklist is verified |
-| 8.5 | Push complete repository to GitHub | Both | Critical | [ ] | All files committed and pushed; GitHub URL ready for submission |
+| 8.1 | Write complete `README.md` with all 12 required sections | Both | Critical | [x] | All sections present; visual elements included (screenshots, diagrams) |
+| 8.2 | Add screenshots, block diagrams, OOP diagrams, flow diagrams to `README.md` | Both | Critical | [x] | At least one visual per major section |
+| 8.3 | Write prompts book — log of significant prompts used | Both | High | [x] | Prompts book file exists; significant prompts documented with context and goal |
+| 8.4 | Final review: deliverables checklist from `PRD.md §8` | Both | Critical | [x] | Every checkbox in the deliverables checklist is verified |
+| 8.5 | Push complete repository to GitHub | Both | Critical | [x] | All files committed and pushed; GitHub URL ready for submission |

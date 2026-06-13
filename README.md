@@ -191,8 +191,6 @@ Full walkthrough in `obsidian/reverse_engineering.md`. Summary:
 4. **Detect bridges** → `contrib` is an articulation point with bc=0.0 — peripheral isolation, not traffic hub
 5. **Derive diagrams** from graph data alone — zero source lines read for block diagram or OOP diagram
 
-![Fix Diagram](assets/fix_diagram.png)
-
 ---
 
 ## 8. Bug Report
@@ -227,6 +225,8 @@ Full report: `reports/buganalysis.md`
 | Line 41 | `return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))` | `return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)` |
 | `start=0` | Accidentally correct | Correct |
 | `start≠0` | `TypeError: 'int' object is not subscriptable` | Correct enumeration offset |
+
+![Fix Diagram — Argument Routing Before vs After](assets/fix_diagram.png)
 
 ### Obsidian Knowledge State
 
