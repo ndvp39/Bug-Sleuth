@@ -1,13 +1,19 @@
-"""Orchestrates the Grphify-equivalent pipeline: scan → analyze → export."""
+"""Orchestrates the Grphify-equivalent pipeline: scan → analyze → export.
+
+Also exposes a ``load()`` classmethod for parsing an existing graph.json
+back into a ``GraphData`` instance with full query capabilities.
+"""
 
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 
 from bugsleuth.services.graph_analyzer import GraphAnalyzer
 from bugsleuth.services.graph_builder import CodeScanner
 from bugsleuth.services.graph_exporter import GraphExporter
-from bugsleuth.services.graph_models import GraphData
+from bugsleuth.services.graph_models import GraphData, GraphNode
 
 logger = logging.getLogger(__name__)
 
@@ -48,3 +54,35 @@ class GraphService:
         paths = GraphExporter(data, self._output_dir).export_all()
         logger.info("Done: %s", list(paths.values()))
         return paths
+
+    # ── read-back API ─────────────────────────────────────────────────────────
+
+    @classmethod
+    def load(cls, graph_json_path: str) -> GraphData:
+        """Parse an existing graph.json into a fully-populated GraphData."""
+        raw = json.loads(Path(graph_json_path).read_text(encoding="utf-8"))
+        return GraphData.from_dict(raw)
+
+    @classmethod
+    def hubs(cls, graph_json_path: str) -> list[GraphNode]:
+        """Return hub nodes from a saved graph.json."""
+        data = cls.load(graph_json_path)
+        return [data.nodes[nid] for nid in data.hubs if nid in data.nodes]
+
+    @classmethod
+    def bridges(cls, graph_json_path: str) -> list[GraphNode]:
+        """Return bridge (articulation-point) nodes from a saved graph.json."""
+        data = cls.load(graph_json_path)
+        return [data.nodes[nid] for nid in data.bridges if nid in data.nodes]
+
+    @classmethod
+    def god_nodes(cls, graph_json_path: str) -> list[GraphNode]:
+        """Return God Nodes from a saved graph.json."""
+        data = cls.load(graph_json_path)
+        return [data.nodes[nid] for nid in data.god_nodes if nid in data.nodes]
+
+    @classmethod
+    def nodes_in_community(cls, graph_json_path: str, community_id: int) -> list[GraphNode]:
+        """Return all nodes belonging to a given community."""
+        data = cls.load(graph_json_path)
+        return [n for n in data.nodes.values() if n.community == community_id]

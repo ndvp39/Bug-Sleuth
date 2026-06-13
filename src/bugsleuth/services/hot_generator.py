@@ -14,12 +14,15 @@ from pathlib import Path
 
 def _run_git_diff(repo_dir: str, commit: str) -> list[str]:
     """Return list of files changed in the given commit vs. its parent."""
-    result = subprocess.run(
-        ["git", "diff", "--name-only", f"{commit}^", commit],
-        cwd=repo_dir,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["git", "diff", "--name-only", f"{commit}^", commit],
+            cwd=repo_dir,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return []
     if result.returncode != 0:
         return []
     return [line.strip() for line in result.stdout.splitlines() if line.strip()]

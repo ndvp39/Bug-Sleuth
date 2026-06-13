@@ -86,3 +86,59 @@ def test_run_on_empty_directory(tmp_path: Path) -> None:
     paths = GraphService(str(empty_src), str(out)).run()
     data = json.loads(Path(paths["graph_json"]).read_text())
     assert data["metadata"]["node_count"] == 0
+
+
+# ── read-back API tests ───────────────────────────────────────────────────────
+
+def test_load_returns_graph_data(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    gd = GraphService.load(paths["graph_json"])
+    assert len(gd.nodes) > 0
+
+
+def test_load_nodes_have_correct_types(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    gd = GraphService.load(paths["graph_json"])
+    types = {n.node_type for n in gd.nodes.values()}
+    assert "module" in types
+
+
+def test_hubs_returns_list(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    result = GraphService.hubs(paths["graph_json"])
+    assert isinstance(result, list)
+
+
+def test_bridges_returns_list(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    result = GraphService.bridges(paths["graph_json"])
+    assert isinstance(result, list)
+
+
+def test_god_nodes_returns_list(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    result = GraphService.god_nodes(paths["graph_json"])
+    assert isinstance(result, list)
+
+
+def test_nodes_in_community_returns_correct_nodes(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    gd = GraphService.load(paths["graph_json"])
+    if gd.communities:
+        comm_id = gd.nodes[list(gd.nodes.keys())[0]].community
+        result = GraphService.nodes_in_community(paths["graph_json"], comm_id)
+        assert all(n.community == comm_id for n in result)
+
+
+def test_load_preserves_hub_flags(simple_src: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    paths = GraphService(str(simple_src), str(out)).run()
+    gd = GraphService.load(paths["graph_json"])
+    hub_ids = {n.id for n in gd.nodes.values() if n.is_hub}
+    assert hub_ids == set(gd.hubs)

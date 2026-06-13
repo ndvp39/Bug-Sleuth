@@ -54,11 +54,11 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 2.1 | Produce Architectural Block Diagram of target codebase | Both | Critical | [ ] | Diagram shows major components and data/control flow; saved to `assets/block_diagram.png` |
-| 2.2 | Produce OOP Diagram of target codebase | Both | Critical | [ ] | Diagram shows classes, modules, composition, inheritance, usage relationships; saved to `assets/oop_diagram.png` |
-| 2.3 | Document reverse engineering process in Obsidian vault | Both | High | [ ] | At least one Obsidian page describes how the diagrams were derived |
-| 2.4 | Address research questions 1–4 in documentation | Both | High | [ ] | All four questions answered with evidence from the code graph |
-| 2.5 | Task F extension for Task B (original extension) | Both | Medium | [ ] | One original extension documented (e.g., orphan component detection) |
+| 2.1 | Produce Architectural Block Diagram of target codebase | Both | Critical | [x] | Diagram shows major components and data/control flow; saved to `assets/block_diagram.png` |
+| 2.2 | Produce OOP Diagram of target codebase | Both | Critical | [x] | Diagram shows classes, modules, composition, inheritance, usage relationships; saved to `assets/oop_diagram.png` |
+| 2.3 | Document reverse engineering process in Obsidian vault | Both | High | [x] | At least one Obsidian page describes how the diagrams were derived |
+| 2.4 | Address research questions 1–4 in documentation | Both | High | [x] | All four questions answered with evidence from the code graph |
+| 2.5 | Task F extension for Task B (original extension) | Both | Medium | [x] | One original extension documented (e.g., orphan component detection) |
 
 ---
 
@@ -68,19 +68,19 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 3.1 | Implement `src/bugsleuth/shared/gatekeeper.py` (ApiGatekeeper) | Both | Critical | [ ] | All external API calls go through gatekeeper; rate limits enforced; queue on overflow |
-| 3.2 | Implement `src/bugsleuth/shared/config.py` (ConfigManager) | Both | Critical | [ ] | Loads from `config/setup.json` and `config/rate_limits.json`; validates version compatibility |
-| 3.3 | Implement Agent 1 — `agent_navigator.py` (repo navigation) | Both | Critical | [ ] | Clones or accesses repo; lists files; selects bug scope |
-| 3.4 | Implement Agent 2 — `agent_analyst.py` (graph analysis) | Both | Critical | [ ] | Reads `index.md` → selects suspect pages → reads `hot.md` → identifies suspect nodes |
-| 3.5 | Implement Agent 3 — `agent_rewriter.py` (code rewriting) | Both | Critical | [ ] | Fetches only suspect snippets; proposes fix; does NOT read entire codebase |
-| 3.6 | Implement `src/bugsleuth/sdk/sdk.py` (SDK layer) | Both | Critical | [ ] | All agent operations callable through SDK; no business logic in CLI |
-| 3.7 | Implement `src/bugsleuth/services/graph_service.py` | Both | High | [ ] | Parses `graph.json`; extracts node/edge info; identifies hub, bridge, God Nodes |
-| 3.8 | Implement `src/bugsleuth/services/obsidian_service.py` | Both | High | [ ] | Reads/writes Obsidian vault pages; resolves internal links |
-| 3.9 | Implement LangGraph or CrewAI workflow orchestration | Both | Critical | [ ] | Three-agent pipeline runs end-to-end in graph-guided mode |
-| 3.10 | Document agent workflow (role of each step/sub-agent) | Both | High | [ ] | Workflow documented in `README.md` and/or dedicated Obsidian page |
-| 3.11 | Document context-compression mechanisms | Both | High | [ ] | Compaction strategy described; explains how context is kept short |
-| 3.12 | Write unit tests for all agents and services (TDD) | Both | Critical | [ ] | Tests written before/alongside implementation; ≥85% coverage |
-| 3.13 | Task F extension for Task C (original extension) | Both | Medium | [ ] | One original extension documented (e.g., rank suspect nodes by centrality) |
+| 3.1 | Implement `src/bugsleuth/shared/gatekeeper.py` (ApiGatekeeper) | Both | Critical | [x] | All external API calls go through gatekeeper; rate limits enforced; queue on overflow |
+| 3.2 | Implement `src/bugsleuth/shared/config.py` (ConfigManager) | Both | Critical | [x] | Loads from `config/setup.json` and `config/rate_limits.json`; validates version compatibility |
+| 3.3 | Implement Agent 1 — `agent_navigator.py` (repo navigation) | Both | Critical | [x] | Clones or accesses repo; lists files; selects bug scope |
+| 3.4 | Implement Agent 2 — `agent_analyst.py` (graph analysis) | Both | Critical | [x] | Reads `index.md` → selects suspect pages → reads `hot.md` → identifies suspect nodes |
+| 3.5 | Implement Agent 3 — `agent_rewriter.py` (code rewriting) | Both | Critical | [x] | Fetches only suspect snippets; proposes fix; does NOT read entire codebase |
+| 3.6 | Implement `src/bugsleuth/sdk/sdk.py` (SDK layer) | Both | Critical | [x] | All agent operations callable through SDK; no business logic in CLI |
+| 3.7 | Implement `src/bugsleuth/services/graph_service.py` | Both | High | [x] | Parses `graph.json`; extracts node/edge info; identifies hub, bridge, God Nodes |
+| 3.8 | Implement `src/bugsleuth/services/obsidian_service.py` | Both | High | [x] | Reads/writes Obsidian vault pages; resolves internal links |
+| 3.9 | Implement LangGraph or CrewAI workflow orchestration | Both | Critical | [x] | Three-agent pipeline runs end-to-end in graph-guided mode |
+| 3.10 | Document agent workflow (role of each step/sub-agent) | Both | High | [x] | Workflow documented in `README.md` and/or dedicated Obsidian page |
+| 3.11 | Document context-compression mechanisms | Both | High | [x] | Compaction strategy described; explains how context is kept short |
+| 3.12 | Write unit tests for all agents and services (TDD) | Both | Critical | [x] | Tests written before/alongside implementation; ≥85% coverage |
+| 3.13 | Task F extension for Task C (original extension) | Both | Medium | [x] | One original extension documented (e.g., rank suspect nodes by centrality) |
 
 ---
 
@@ -90,12 +90,12 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 4.1 | Locate the bug using Agent 2's graph-guided analysis | Both | Critical | [ ] | Specific file, function, and line number identified |
-| 4.2 | Document the bug: what the problem is and why it occurs | Both | Critical | [ ] | Written in `reports/buganalysis.md` |
-| 4.3 | Implement the code fix (Agent 3 or manual) | Both | Critical | [ ] | Fix applied in the target codebase |
-| 4.4 | Verify the fix (test, run, or other proof) | Both | Critical | [ ] | Verification method and output documented in `reports/buganalysis.md` |
-| 4.5 | Document before/after code change (diff) | Both | Critical | [ ] | Before/after code shown clearly in bug report |
-| 4.6 | Update Obsidian vault to reflect post-fix knowledge state | Both | High | [ ] | `hot.md` and relevant pages updated; new links reflect changed understanding |
+| 4.1 | Locate the bug using Agent 2's graph-guided analysis | Both | Critical | [x] | Specific file, function, and line number identified |
+| 4.2 | Document the bug: what the problem is and why it occurs | Both | Critical | [x] | Written in `reports/buganalysis.md` |
+| 4.3 | Implement the code fix (Agent 3 or manual) | Both | Critical | [x] | Fix applied in the target codebase |
+| 4.4 | Verify the fix (test, run, or other proof) | Both | Critical | [x] | Verification method and output documented in `reports/buganalysis.md` |
+| 4.5 | Document before/after code change (diff) | Both | Critical | [x] | Before/after code shown clearly in bug report |
+| 4.6 | Update Obsidian vault to reflect post-fix knowledge state | Both | High | [x] | `hot.md` and relevant pages updated; new links reflect changed understanding |
 | 4.7 | Document before/after knowledge state (Obsidian changes) | Both | High | [ ] | List of added/updated pages and links documented in bug report |
 | 4.8 | Address research questions 5 in documentation | Both | High | [ ] | Root cause and investigation steps answered with evidence |
 | 4.9 | Task F extension for Task D (original extension) | Both | Medium | [ ] | One original extension (e.g., architecture before/after comparison diagram) |

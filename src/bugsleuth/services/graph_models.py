@@ -68,3 +68,44 @@ class GraphData:
     hubs: list[str] = field(default_factory=list)
     bridges: list[str] = field(default_factory=list)
     god_nodes: list[str] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "GraphData":
+        """Deserialise a graph.json dict back into a GraphData instance."""
+        meta = data.get("metadata", {})
+        nodes: dict[str, GraphNode] = {}
+        for n in data.get("nodes", []):
+            node = GraphNode(
+                id=n["id"],
+                label=n.get("label", n["id"]),
+                node_type=n.get("type", "module"),
+                file=n.get("file", ""),
+                line=n.get("line", 0),
+                community=n.get("community"),
+                betweenness_centrality=n.get("betweenness_centrality", 0.0),
+                is_hub=n.get("is_hub", False),
+                is_bridge=n.get("is_bridge", False),
+                is_god_node=n.get("is_god_node", False),
+            )
+            nodes[node.id] = node
+        edges = [
+            GraphEdge(
+                source=e["source"],
+                target=e["target"],
+                edge_type=e.get("type", e.get("edge_type", "EXTRACTED")),
+                label=e.get("label", ""),
+                confidence=e.get("confidence", 1.0),
+            )
+            for e in data.get("edges", [])
+        ]
+        analysis = data.get("analysis", {})
+        communities_raw = data.get("communities", [])
+        return cls(
+            target_dir=meta.get("target_dir", ""),
+            nodes=nodes,
+            edges=edges,
+            communities=communities_raw,
+            hubs=analysis.get("hubs", []),
+            bridges=analysis.get("bridges", []),
+            god_nodes=analysis.get("god_nodes", []),
+        )

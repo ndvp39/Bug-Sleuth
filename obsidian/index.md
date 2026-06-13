@@ -1,9 +1,11 @@
 # BugSleuth Vault — Index
 ## tqdm codebase · Bug #1: `tenumerate` ignores `start` parameter
 
-**Vault version:** 1.00  
-**Target commit:** `8cc777fe8401a05d07f2c97e65d15e4460feab88`  
-**Bug:** `tqdm/contrib/__init__.py` — `tenumerate()` passes `start` to `tqdm_class()` instead of `enumerate()`
+**Vault version:** 1.01 (post-fix)  
+**Target commit:** `8cc777fe8401a05d07f2c97e65d15e4460feab88` (buggy)  
+**Fix status:** ✅ FIXED — `tqdm/contrib/__init__.py` line 41 corrected  
+**Bug:** `tqdm/contrib/__init__.py` — `tenumerate()` passes `start` to `tqdm_class()` instead of `enumerate()`  
+**Fix:** `return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)` — Agent 3 (claude-sonnet-4-6, confidence 0.99)
 
 ---
 
@@ -45,6 +47,10 @@ The graph has 326 nodes, 500 edges, 26 communities. All edges are EXTRACTED (100
 | [[god_nodes]] | `std`, `utils`, `std.tqdm` — God Node analysis | Understanding core coupling risk |
 | [[contrib_module]] | `contrib/__init__.py` deep dive — all 8 Community 10 nodes | Investigating the bug's home module |
 | [[bug_report]] | Root cause, fix, before/after diff, verification | After locating the bug |
+| [[reverse_engineering]] | How the architecture was extracted — 5-step process | Understanding the methodology |
+| [[research_questions]] | RQ1–RQ4 answered with graph evidence | Answering course research questions |
+| [[agent_workflow]] | Three-agent LangGraph pipeline — roles, prompts, compaction | Understanding the agent system |
+| [[context_compression]] | Four compression mechanisms — how context stays under 2,000 tokens | Understanding token efficiency |
 
 ---
 
@@ -75,10 +81,10 @@ The 26 communities found by greedy modularity detection:
 
 | Node ID | File | Type | Role in bug |
 |---|---|---|---|
-| `contrib` | `contrib/__init__.py` | module | Contains `tenumerate` — **bug location** |
-| `contrib.tenumerate` | `contrib/__init__.py:L68` | function | **The buggy function** |
+| `contrib` | `contrib/__init__.py` | module | Contains `tenumerate` — bug location (fixed) |
+| `contrib.tenumerate` | `contrib/__init__.py:L24` | function | **The fixed function** — `start` now correctly routed to `enumerate()` |
 | `std.tqdm` | `std.py` | class | Called as `tqdm_class` inside `tenumerate` |
-| `tests.tests_contrib.test_enumerate` | `tests/tests_contrib.py` | function | **The failing test** |
+| `tests.tests_contrib.test_enumerate` | `tests/tests_contrib.py` | function | Test passes post-fix; coverage gap for `start≠0` remains |
 
 ---
 

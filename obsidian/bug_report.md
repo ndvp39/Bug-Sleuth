@@ -13,7 +13,7 @@
 | Repository | `tqdm/tqdm` |
 | Buggy commit | `8cc777fe8401a05d07f2c97e65d15e4460feab88` |
 | Fixed in | `tqdm >= 4.40.0` (upstream fix) |
-| Severity | Medium — silent wrong output, no exception |
+| Severity | Medium-High — silent wrong output (`start=0`); `TypeError` crash (`start≠0`) |
 | Affected function | `tenumerate()` in `tqdm/contrib/__init__.py:41` |
 | Affected users | Any caller passing `start != 0` to `tenumerate()` |
 
@@ -70,7 +70,7 @@ return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)
 
 Three factors combined to make this bug invisible:
 
-1. **`std.tqdm.__init__`'s `desc` parameter accepts integers** — no `TypeError` is raised when `start=0` (or any integer) is passed as `desc`. tqdm formats it as a string for display, but the default `start=0` produces an empty-looking description, so no visual artifact appears.
+1. **`start=0` is falsy** — `desc=0` is treated as "no description" by tqdm (falsy check), so no display error occurs. The progress bar renders normally with `start=0`. With any non-zero `start`, tqdm tries `desc[-2:]` on an integer and raises `TypeError: 'int' object is not subscriptable`.
 
 2. **Default `start=0` masks the bug** — `enumerate()` defaults to `start=0` regardless. Any call with the default `start=0` produces correct output. The bug only surfaces when `start != 0`.
 
@@ -117,18 +117,20 @@ The fix does not change the architectural structure — same 326 nodes, same 500
 
 ## Verification
 
-*Full verification output populated when Phase 4 agent run completes.*
+Direct Python execution against the fixed `tqdm/contrib/__init__.py` (the
+tqdm test suite requires `nose` which is unavailable in this environment):
 
-Expected verification:
 ```
-$ cd data/tqdm && python -m pytest tqdm/tests/tests_contrib.py -v
-PASSED tqdm/tests/tests_contrib.py::test_enumerate
-PASSED tqdm/tests/tests_contrib.py::test_enumerate_numpy
-PASSED tqdm/tests/tests_contrib.py::test_zip
-PASSED tqdm/tests/tests_contrib.py::test_map
+PASS  start=0 (default)      → [(0,0),(1,1),(2,2)…]  ✓
+PASS  start=5 (non-default)  → [(5,0),(6,1),(7,2)…]  ✓  (was TypeError before fix)
+PASS  start=1 (positional)   → [(1,0),(2,1),(3,2)…]  ✓
+PASS  start=2 + desc kwarg   → [(2,0),(3,1),(4,2)…]  ✓
+
+Overall: ALL PASS
 ```
 
-See `reports/buganalysis.md` for the complete verification log.
+See `reports/buganalysis.md §8` for the complete verification log and
+`reports/real_pipeline_output.md` for the full real agent pipeline run.
 
 ---
 

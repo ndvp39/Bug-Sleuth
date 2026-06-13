@@ -27,7 +27,7 @@
 | `contrib` | module | — | Entry point for all contrib extensions |
 | `contrib.DummyTqdmFile` | class | 16 | File-like wrapper for tqdm output capture |
 | `contrib.DummyTqdmFile.write` | method | 18 | Writes to tqdm stream, suppresses bare `\n` |
-| `contrib.tenumerate` | function | 24 | **Buggy function — ignores `start` parameter** |
+| `contrib.tenumerate` | function | 24 | **Fixed function** — `start` now correctly routed to `enumerate()` |
 | `contrib.tzip` | function | 70/79 | Dispatch wrapper: returns list (Py2) or generator (Py3) |
 | `contrib.tmap` | function | 75/80 | Dispatch wrapper: returns list (Py2) or generator (Py3) |
 | `contrib._tzip` | function | 44 | Internal generator: `zip` with tqdm progress |
@@ -50,34 +50,38 @@ The `tqdm.auto` import is the critical one: `tqdm_auto` is the default `tqdm_cla
 
 ---
 
-## The Buggy Function — Line-by-Line
+## `tenumerate` — Before and After Fix
+
+### Before (buggy commit `8cc777fe`)
 
 ```python
-def tenumerate(iterable, start=0, total=None, tqdm_class=tqdm_auto,
-               **tqdm_kwargs):
-    """
-    Equivalent of `numpy.ndenumerate` or builtin `enumerate`.
-    """
-    try:
-        import numpy as np
-    except ImportError:
-        pass
-    else:
-        if isinstance(iterable, np.ndarray):
-            # numpy path: ndenumerate returns (index_tuple, value) pairs
-            return tqdm_class(np.ndenumerate(iterable),
-                              total=total or len(iterable), **tqdm_kwargs)
-    # non-numpy path ← BUG IS HERE
+    # non-numpy path ← BUG WAS HERE
     return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))
     #                                      ^^^^^
-    #                           start passed to tqdm_class as 2nd positional arg
-    #                           tqdm's 2nd positional arg is "desc" (not start)
-    #                           enumerate() receives no start arg → always starts at 0
+    #                           start → tqdm_class position 1 = desc
+    #                           enumerate() receives no start → always 0
 ```
 
-### Why no exception is raised
+**Failure modes:**
+- `start=0` (default): falsy, tqdm ignores it — wrong but no crash
+- `start≠0`: tqdm tries `desc[-2:]` on an integer → `TypeError: 'int' object is not subscriptable`
 
-`std.tqdm.__init__`'s second positional arg is `desc` (a description string). Passing `start` (an integer) as `desc` is silently accepted — tqdm will just format the integer as a string for the description prefix. The integer `0` (the default `start`) produces no visible output change. The bug only surfaces when a caller passes `start != 0`.
+### After (fixed)
+
+```python
+    # non-numpy path ← FIXED
+    return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)
+    #                                                     ^^^^^
+    #                           start → enumerate() position 1 = start index ✓
+    #                           tqdm_class receives only keyword args via **tqdm_kwargs
+```
+
+**All cases correct after fix:**
+
+| Call | Result |
+|---|---|
+| `tenumerate(range(9))` | `[(0,0),(1,1)…]` ✓ |
+| `tenumerate(range(9), start=5)` | `[(5,0),(6,1)…]` ✓ (was `TypeError`) |
 
 ### The numpy path is unaffected
 
