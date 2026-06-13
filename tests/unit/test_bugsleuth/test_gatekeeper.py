@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import contextlib
 import threading
 import time
 
 import pytest
 
-from bugsleuth.shared.gatekeeper import ApiGatekeeper, RateLimitExceeded
+from bugsleuth.shared.gatekeeper import ApiGatekeeper, RateLimitExceededError
 
 _BASE_CFG = {
     "default": {"requests_per_minute": 60, "concurrent_max": 5},
@@ -57,7 +58,7 @@ def test_rate_limit_enforced_within_window():
         gk.call("tight", lambda: None)
     # All 3 slots consumed — direct acquire with near-zero timeout must fail
     limiter = gk._limiters["tight"]
-    with pytest.raises(RateLimitExceeded):
+    with pytest.raises(RateLimitExceededError):
         limiter.acquire(timeout=0.01)
 
 
@@ -65,7 +66,6 @@ def test_concurrent_max_limits_parallel_calls():
     cfg = {"serial": {"requests_per_minute": 100, "concurrent_max": 1}}
     gk = ApiGatekeeper(cfg)
     results: list[str] = []
-    barrier = threading.Barrier(2)
 
     def slow_call():
         # This acquires the slot; second thread must wait
@@ -84,10 +84,8 @@ def test_concurrent_max_limits_parallel_calls():
 
 def test_release_called_even_on_exception():
     gk = ApiGatekeeper(_BASE_CFG)
-    try:
+    with contextlib.suppress(ZeroDivisionError):
         gk.call("llm_api", lambda: 1 / 0)
-    except ZeroDivisionError:
-        pass
     limiter = gk._limiters["llm_api"]
     # After release, active count must be back to 0
     assert limiter._active == 0
@@ -102,5 +100,5 @@ def test_call_uses_named_limiter_not_default():
     gk.call("strict", lambda: None)
     # second call on strict must fail; default would pass
     limiter = gk._limiters["strict"]
-    with pytest.raises(RateLimitExceeded):
+    with pytest.raises(RateLimitExceededError):
         limiter.acquire(timeout=0.01)

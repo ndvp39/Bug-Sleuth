@@ -9,7 +9,6 @@ import pytest
 
 from bugsleuth.agents.agent_navigator import (
     AgentNavigator,
-    FileEntry,
     NavigatorOutput,
     RepoNotFoundError,
 )

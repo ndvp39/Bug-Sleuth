@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pytest
-
 from bugsleuth.services.orphan_detector import (
     detect_orphans,
     generate_orphan_report,

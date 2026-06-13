@@ -36,7 +36,6 @@ def detect_orphans(graph_json_path: str) -> dict:
       dangling_bridges — bridge nodes connecting to only one other community
     """
     g, raw = _load_graph(graph_json_path)
-    node_meta = {n["id"]: n for n in raw["nodes"]}
 
     module_nodes = [nid for nid, d in g.nodes(data=True)
                     if d.get("type") == "module"]

@@ -66,11 +66,10 @@ def _find_enclosing_function(
         end = getattr(node, "end_lineno", None)
         if end is None:
             continue
-        if node.lineno <= target_line <= end:
-            if best is None or (node.end_lineno - node.lineno) < (
-                best.end_lineno - best.lineno
-            ):
-                best = node
+        if node.lineno <= target_line <= end and (
+            best is None or (node.end_lineno - node.lineno) < (best.end_lineno - best.lineno)
+        ):
+            best = node
     return best
 
 

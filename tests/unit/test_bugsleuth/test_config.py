@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import json
+
 import pytest
 
-from bugsleuth.shared.config import ConfigManager, ConfigError
+from bugsleuth.shared.config import ConfigError, ConfigManager
 
 
 def _write(tmp_path, setup: dict, rate_limits: dict) -> str:

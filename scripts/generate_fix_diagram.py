@@ -8,11 +8,12 @@ Output: assets/fix_diagram.png
 from __future__ import annotations
 
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-from matplotlib.patches import FancyArrowPatch
 from pathlib import Path
+
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
 
 OUT = Path("assets/fix_diagram.png")
 
@@ -41,7 +42,7 @@ def _box(ax, x, y, w, h, text, color, fontsize=9, bold=False):
 
 def _arrow(ax, x0, y0, x1, y1, color, label="", lw=1.5):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=lw))
+                arrowprops={"arrowstyle": "-|>", "color": color, "lw": lw})
     if label:
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2
         ax.text(mx + 0.04, my, label, fontsize=7.5, color=color,

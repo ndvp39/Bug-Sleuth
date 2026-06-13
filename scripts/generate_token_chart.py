@@ -3,17 +3,26 @@
 from __future__ import annotations
 
 import json
+
 import matplotlib
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-import numpy as np
 from pathlib import Path
 
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+import numpy as np
+
 # ── palette ───────────────────────────────────────────────────────────────────
-BG   = "#1e1e2e"; BOX  = "#313244"; TEXT = "#cdd6f4"
-RED  = "#f38ba8"; GRN  = "#a6e3a1"; BLU  = "#89b4fa"
-YEL  = "#f9e2af"; MAV  = "#cba6f7"; GRY  = "#6c7086"
+BG  = "#1e1e2e"
+BOX = "#313244"
+TEXT = "#cdd6f4"
+RED = "#f38ba8"
+GRN = "#a6e3a1"
+BLU = "#89b4fa"
+YEL = "#f9e2af"
+MAV = "#cba6f7"
+GRY = "#6c7086"
 OUT  = Path("assets/token_comparison.png")
 
 
@@ -43,12 +52,13 @@ def panel_a(ax, naive: dict, guided: dict) -> None:
     x = np.arange(len(labels))
     colors_in  = [RED, RED, GRN, GRN]
     colors_out = [MAV, MAV, BLU, BLU]
-    bars_in  = ax.bar(x, inp, color=colors_in,  alpha=0.85, label="input")
-    bars_out = ax.bar(x, out, bottom=inp, color=colors_out, alpha=0.85, label="output")
-    ax.set_xticks(x); ax.set_xticklabels(labels, color=TEXT, fontsize=7.5)
+    bars_in = ax.bar(x, inp, color=colors_in, alpha=0.85, label="input")
+    ax.bar(x, out, bottom=inp, color=colors_out, alpha=0.85, label="output")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, color=TEXT, fontsize=7.5)
     ax.set_ylabel("Tokens", color=TEXT, fontsize=8)
     ax.yaxis.set_tick_params(labelcolor=TEXT)
-    for bar, v in zip(bars_in, inp):
+    for bar, v in zip(bars_in, inp, strict=False):
         if v > 1000:
             ax.text(bar.get_x() + bar.get_width()/2, v/2,
                     f"{v//1000}K", ha="center", va="center",
@@ -68,10 +78,11 @@ def panel_b(ax, naive: dict, guided: dict) -> None:
     clrs = [RED, RED, GRN, GRN]
     y = np.arange(len(labels))
     bars = ax.barh(y, vals, color=clrs, alpha=0.85)
-    ax.set_yticks(y); ax.set_yticklabels(labels, color=TEXT, fontsize=7.5)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, color=TEXT, fontsize=7.5)
     ax.set_xlabel("Files / pages", color=TEXT, fontsize=8)
     ax.xaxis.set_tick_params(labelcolor=TEXT)
-    for bar, v in zip(bars, vals):
+    for bar, v in zip(bars, vals, strict=False):
         ax.text(bar.get_width() + 0.4, bar.get_y() + bar.get_height()/2,
                 str(v), va="center", color=TEXT, fontsize=8)
 
@@ -83,8 +94,8 @@ def panel_c(ax) -> None:
     sizes  = [41, 44, 15]
     colors = [BLU, GRN, YEL]
     wedges, texts = ax.pie(sizes, colors=colors, startangle=90,
-                           wedgeprops=dict(edgecolor=BG, linewidth=1.5))
-    for t, lbl in zip(wedges, labels):
+                           wedgeprops={"edgecolor": BG, "linewidth": 1.5})
+    for t, lbl in zip(wedges, labels, strict=False):
         angle = (t.theta1 + t.theta2) / 2
         x = 1.35 * np.cos(np.radians(angle))
         y = 1.35 * np.sin(np.radians(angle))
@@ -95,7 +106,9 @@ def panel_c(ax) -> None:
 
 def panel_d(ax) -> None:
     _apply_style(ax, "D — Agent Decision Matrix")
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
     cols = ["Mode", "Suspect", "Line", "Conf", "Correct?"]
     rows = [
         ["naive",        "tenumerate\n(numpy)", "35", "0.85", "No"],
@@ -103,18 +116,18 @@ def panel_d(ax) -> None:
     ]
     col_x = [0.02, 0.22, 0.55, 0.70, 0.83]
     header_y = 0.82
-    for cx, col in zip(col_x, cols):
+    for cx, col in zip(col_x, cols, strict=False):
         ax.text(cx, header_y, col, color=YEL, fontsize=7.5,
                 fontweight="bold", fontfamily="monospace", va="center")
     ax.axhline(0.76, color=GRY, lw=0.8, xmin=0.01, xmax=0.99)
     row_y = [0.58, 0.32]
     row_colors = [RED, GRN]
-    for ry, row, rc in zip(row_y, rows, row_colors):
+    for ry, row, rc in zip(row_y, rows, row_colors, strict=False):
         ax.add_patch(mpatches.FancyBboxPatch(
             (0.01, ry - 0.12), 0.97, 0.26,
             boxstyle="round,pad=0.01", facecolor=BG,
             edgecolor=rc, linewidth=1.2))
-        for cx, cell in zip(col_x, row):
+        for cx, cell in zip(col_x, row, strict=False):
             ax.text(cx, ry, cell, color=TEXT, fontsize=7,
                     fontfamily="monospace", va="center")
     ax.text(0.5, 0.08, "22.9x fewer tokens | 96.3% input reduction",

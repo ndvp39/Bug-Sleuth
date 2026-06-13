@@ -7,16 +7,16 @@ reports/real_pipeline_output.md.
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
+
 load_dotenv()
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from bugsleuth.sdk.sdk import BugSleuthSDK
+from bugsleuth.sdk.sdk import BugSleuthSDK  # noqa: E402
 
 OUT_FILE = "reports/real_pipeline_output.md"
 

@@ -2,16 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any
 from unittest.mock import MagicMock
-
-import pytest
 
 from bugsleuth.agents.agent_analyst import AnalystOutput, SuspectNode
 from bugsleuth.agents.agent_navigator import FileEntry, NavigatorOutput
 from bugsleuth.agents.agent_rewriter import RewriterOutput
 from bugsleuth.agents.snippet_extractor import Snippet
-from bugsleuth.workflow.workflow import WorkflowState, run_workflow
+from bugsleuth.workflow.workflow import run_workflow
 
 
 def _nav(with_files: bool = True) -> MagicMock:

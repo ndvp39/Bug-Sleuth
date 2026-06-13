@@ -15,6 +15,7 @@ from typing import Any
 
 from bugsleuth.agents.agent_analyst import LLMClient, SuspectNode
 from bugsleuth.agents.snippet_extractor import Snippet, extract_snippet
+from bugsleuth.constants import LLM_MAX_TOKENS, LLM_MODEL
 from bugsleuth.shared.gatekeeper import ApiGatekeeper
 
 _SYSTEM = """\
@@ -63,8 +64,8 @@ class AgentRewriter:
     never an entire file.
     """
 
-    _MODEL = "claude-sonnet-4-6"
-    _MAX_TOKENS = 1024
+    _MODEL = LLM_MODEL
+    _MAX_TOKENS = LLM_MAX_TOKENS
 
     def __init__(
         self,

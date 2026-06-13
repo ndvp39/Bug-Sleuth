@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from bugsleuth.agents.agent_analyst import AgentAnalyst, AnalystOutput, SuspectNode
-from bugsleuth.agents.analyst_prompts import build_analyst_prompt, SYSTEM_PROMPT
+from bugsleuth.agents.agent_analyst import AgentAnalyst, AnalystOutput
+from bugsleuth.agents.analyst_prompts import SYSTEM_PROMPT, build_analyst_prompt
 from bugsleuth.shared.gatekeeper import ApiGatekeeper
 
 _GK_CFG = {"default": {"requests_per_minute": 60, "concurrent_max": 5},
@@ -124,7 +124,7 @@ def test_missing_vault_page_handled_gracefully(tmp_path):
     (vault / "index.md").write_text("# Index\n", encoding="utf-8")
     gk = ApiGatekeeper(_GK_CFG)
     llm = _FakeLLM()
-    out = AgentAnalyst(str(vault), gk, llm).run()
+    AgentAnalyst(str(vault), gk, llm).run()
     prompt_text = llm.calls[0]["messages"][0]["content"]
     assert "hot.md not found" in prompt_text
 
@@ -152,7 +152,6 @@ def test_to_dict_has_all_keys(tmp_path):
 
 
 def test_naive_mode_prompt_differs(tmp_path):
-    vault = _make_vault(tmp_path)
     guided = build_analyst_prompt("idx", "hot", "graph_guided")
     naive = build_analyst_prompt("idx", "hot", "naive")
     assert "GRAPH-GUIDED" in guided

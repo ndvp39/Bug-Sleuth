@@ -70,7 +70,7 @@ class GraphData:
     god_nodes: list[str] = field(default_factory=list)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "GraphData":
+    def from_dict(cls, data: dict) -> GraphData:
         """Deserialise a graph.json dict back into a GraphData instance."""
         meta = data.get("metadata", {})
         nodes: dict[str, GraphNode] = {}

@@ -40,6 +40,8 @@ class BugSleuthSDK:
     def __init__(self, config_dir: str = "config") -> None:
         self._cfg = ConfigManager(config_dir)
         self._gk = ApiGatekeeper(self._cfg.services_config)
+        project = self._cfg.selected_bug.split("/")[0]
+        self._repo_path = str(Path(self._cfg.data_path) / project / project)
 
     # ── public interface ──────────────────────────────────────────────────────
 
@@ -49,16 +51,14 @@ class BugSleuthSDK:
         output_dir: str | None = None,
     ) -> dict[str, str]:
         """Run Grphify-equivalent graph analysis; return artifact paths."""
-        t = target_dir or str(
-            Path(self._cfg.data_path) / "tqdm" / "tqdm"
-        )
+        t = target_dir or self._repo_path
         o = output_dir or self._cfg.artifacts_path
         return GraphService(t, o).run()
 
     def run_navigator(self, mode: str | None = None) -> NavigatorOutput:
         """Run Agent 1: repo navigation and file scoping."""
         m = mode or self._cfg.mode
-        repo = str(Path(self._cfg.data_path) / "tqdm" / "tqdm")
+        repo = self._repo_path
         graph = str(Path(self._cfg.artifacts_path) / "graph.json")
         return AgentNavigator(repo, graph, mode=m).run(self._cfg.selected_bug)
 
@@ -78,7 +78,7 @@ class BugSleuthSDK:
         suspect = analyst_output.top_suspect()
         if suspect is None:
             return None
-        repo = str(Path(self._cfg.data_path) / "tqdm" / "tqdm")
+        repo = self._repo_path
         llm = _make_anthropic_client()
         return AgentRewriter(repo, self._gk, llm).run(suspect)
 

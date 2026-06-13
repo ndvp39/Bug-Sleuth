@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from bugsleuth.constants import HOT_COMMUNITIES
+
 
 @dataclass
 class FileEntry:
@@ -54,7 +56,7 @@ class AgentNavigator:
     returns all Python files for sequential reading.
     """
 
-    _HOT_COMMUNITIES = [10, 17]  # tqdm/1 — contrib + tests_contrib
+    _HOT_COMMUNITIES = HOT_COMMUNITIES
 
     def __init__(
         self,

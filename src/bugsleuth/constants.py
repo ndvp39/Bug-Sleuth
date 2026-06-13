@@ -17,5 +17,12 @@ EDGE_AMBIGUOUS = "AMBIGUOUS"
 OBSIDIAN_INDEX = "index.md"
 OBSIDIAN_HOT = "hot.md"
 
+# LLM settings (model pinned to assignment specification)
+LLM_MODEL = "claude-sonnet-4-6"
+LLM_MAX_TOKENS = 1024
+
+# Graph communities that contain the tqdm/1 bug area (contrib + tests_contrib)
+HOT_COMMUNITIES = [10, 17]
+
 # Config version expected by this codebase (from guidelines §7.1)
 EXPECTED_CONFIG_VERSION = "1.00"

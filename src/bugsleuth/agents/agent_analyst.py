@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
 from bugsleuth.agents.analyst_prompts import SYSTEM_PROMPT, build_analyst_prompt
+from bugsleuth.constants import LLM_MAX_TOKENS, LLM_MODEL
 from bugsleuth.shared.gatekeeper import ApiGatekeeper
 
 
@@ -74,8 +75,8 @@ class AgentAnalyst:
     touching the real Anthropic API.
     """
 
-    _MODEL = "claude-sonnet-4-6"
-    _MAX_TOKENS = 1024
+    _MODEL = LLM_MODEL
+    _MAX_TOKENS = LLM_MAX_TOKENS
 
     def __init__(
         self,

@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-import pytest
-
 from bugsleuth.services.hot_generator import (
     _file_to_node_prefix,
     _find_hot_nodes,

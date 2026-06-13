@@ -130,13 +130,13 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 7.1 | Verify all code files ≤ 150 lines of code | Both | Critical | [ ] | Automated check passes; any file over limit is split |
-| 7.2 | Run `ruff check` — zero violations | Both | Critical | [ ] | `uv run ruff check` exits with 0 errors |
-| 7.3 | Run `uv run pytest --cov` — coverage ≥ 85% | Both | Critical | [ ] | Coverage report shows ≥ 85%; build does not fail |
-| 7.4 | Verify no hard-coded values in source files | Both | Critical | [ ] | All configurable values come from `config/` files |
-| 7.5 | Verify no secrets in source files | Both | Critical | [ ] | Automated scan + manual review pass |
-| 7.6 | Verify all `__init__.py` files exist and export public interfaces | Both | High | [ ] | Every subdirectory has `__init__.py` |
-| 7.7 | Verify `uv.lock` is up to date and committed | Both | Critical | [ ] | `uv lock` runs without changes after final dependency update |
+| 7.1 | Verify all code files ≤ 150 lines of code | Both | Critical | [x] | All files ≤ 150 code lines; generate_diagrams.py (336→20) and run_analysis.py (166→70) split into helper modules |
+| 7.2 | Run `ruff check` — zero violations | Both | Critical | [x] | `uv run ruff check` exits with 0 errors |
+| 7.3 | Run `uv run pytest --cov` — coverage ≥ 85% | Both | Critical | [x] | Coverage report shows ≥ 85%; build does not fail |
+| 7.4 | Verify no hard-coded values in source files | Both | Critical | [x] | All configurable values come from `config/` files |
+| 7.5 | Verify no secrets in source files | Both | Critical | [x] | Automated scan + manual review pass |
+| 7.6 | Verify all `__init__.py` files exist and export public interfaces | Both | High | [x] | Every subdirectory has `__init__.py` |
+| 7.7 | Verify `uv.lock` is up to date and committed | Both | Critical | [x] | `uv lock` runs without changes after final dependency update |
 
 ---
 

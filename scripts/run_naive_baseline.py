@@ -13,8 +13,8 @@ from dotenv import load_dotenv
 load_dotenv()
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
-from bugsleuth.sdk.sdk import BugSleuthSDK
-from bugsleuth.services.token_tracker import TokenTracker
+from bugsleuth.sdk.sdk import BugSleuthSDK  # noqa: E402
+from bugsleuth.services.token_tracker import TokenTracker  # noqa: E402
 
 _SYSTEM_ANALYST = (
     "You are a bug-finding agent. Read the full Python project below, "

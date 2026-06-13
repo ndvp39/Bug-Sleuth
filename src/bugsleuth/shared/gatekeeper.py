@@ -5,10 +5,11 @@ from __future__ import annotations
 import threading
 import time
 from collections import deque
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 
-class RateLimitExceeded(Exception):
+class RateLimitExceededError(Exception):
     """Raised when the queue is full and the call cannot be accepted."""
 
 
@@ -41,7 +42,7 @@ class _ServiceLimiter:
                     self._active += 1
                     return
             if time.monotonic() >= deadline:
-                raise RateLimitExceeded(
+                raise RateLimitExceededError(
                     f"Timeout waiting for rate-limit slot after {timeout}s"
                 )
             time.sleep(0.25)
