@@ -71,12 +71,16 @@ class GraphAnalyzer:
                 self._data.nodes[nid].betweenness_centrality = score
 
     def _identify_hubs(self) -> None:
-        scores = [n.betweenness_centrality for n in self._data.nodes.values()]
-        threshold = _percentile_threshold(scores, self._HUB_PERCENTILE)
-        hubs = [
-            nid for nid, n in self._data.nodes.items()
-            if n.betweenness_centrality >= threshold and threshold > 0
-        ]
+        # Rank only nodes with non-zero centrality; take top 10% (min 1).
+        # A global percentile over all nodes collapses to 0 when most leaves
+        # have zero betweenness, so we work on the non-zero subset.
+        nonzero = sorted(
+            [(nid, n.betweenness_centrality) for nid, n in self._data.nodes.items()
+             if n.betweenness_centrality > 0],
+            key=lambda x: x[1], reverse=True,
+        )
+        top_n = max(1, int(len(nonzero) * 0.10)) if nonzero else 0
+        hubs = [nid for nid, _ in nonzero[:top_n]]
         for nid in hubs:
             self._data.nodes[nid].is_hub = True
         self._data.hubs = hubs
@@ -90,17 +94,19 @@ class GraphAnalyzer:
         self._data.bridges = [p for p in art_points if p in self._data.nodes]
 
     def _identify_god_nodes(self) -> None:
-        cent_vals = [n.betweenness_centrality for n in self._data.nodes.values()]
-        cent_thresh = _percentile_threshold(cent_vals, self._GOD_NODE_PERCENTILE)
+        # God Node: top 10% by out-degree among nodes that also have
+        # non-zero betweenness centrality (mixed responsibility signal).
         out_degrees = dict(self._graph.out_degree())
-        deg_thresh = _percentile_threshold(
-            [float(d) for d in out_degrees.values()], self._GOD_NODE_PERCENTILE
+        high_degree = sorted(
+            [(nid, d) for nid, d in out_degrees.items()
+             if d > 0 and nid in self._data.nodes],
+            key=lambda x: x[1], reverse=True,
         )
+        top_n = max(1, int(len(high_degree) * 0.10)) if high_degree else 0
+        top_degree_ids = {nid for nid, _ in high_degree[:top_n]}
         god_nodes = [
-            nid for nid, node in self._data.nodes.items()
-            if (node.betweenness_centrality >= cent_thresh
-                and out_degrees.get(nid, 0) >= deg_thresh
-                and cent_thresh > 0 and deg_thresh > 0)
+            nid for nid in top_degree_ids
+            if self._data.nodes[nid].betweenness_centrality > 0
         ]
         for nid in god_nodes:
             self._data.nodes[nid].is_god_node = True

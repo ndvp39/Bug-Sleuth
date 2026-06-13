@@ -37,8 +37,8 @@
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
 | 1.1 | Install and configure Grphify | Both | Critical | [x] | Grphify-equivalent runs on target codebase without errors |
-| 1.2 | Run Grphify on selected BugsInPy codebase | Both | Critical | [ ] | `artifacts/graph.json` exists and is valid |
-| 1.3 | Verify `artifacts/graph.html` is produced | Both | Critical | [ ] | HTML file opens in browser and shows graph |
+| 1.2 | Run Grphify on selected BugsInPy codebase | Both | Critical | [x] | `artifacts/graph.json` exists and is valid |
+| 1.3 | Verify `artifacts/graph.html` is produced | Both | Critical | [x] | HTML file opens in browser and shows graph |
 | 1.4 | Write `reports/GRAPHREPORT.md` | Both | Critical | [ ] | Report describes graph structure, communities, hub nodes, bridge nodes, God Nodes |
 | 1.5 | Create `obsidian/index.md` — central entry point | Both | Critical | [ ] | Describes system structure; links to all major pages; agent-navigable |
 | 1.6 | Create `obsidian/hot.md` — focused context for bug area | Both | Critical | [ ] | Covers the specific code area of the selected bug; links to suspect pages |
