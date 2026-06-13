@@ -1,17 +1,17 @@
 # PRD — Product Requirements Document
-## EX04: AI-Guided Bug Detection with Graph-Navigated Code Analysis
+## BugSleuth: AI-Guided Bug Detection with Graph-Navigated Code Analysis
 
 **Version:** 1.00  
 **Date:** 2026-06-12  
 **Course:** MSC AI Agents  
-**Assignment:** HW4 / EX04  
+**Assignment:** HW4 / EX04 (BugSleuth)  
 **Team size:** Pairs  
 
 ---
 
 ## 1. Project Overview & Context
 
-This project is a course assignment (EX04) requiring the exploration of an unfamiliar Python codebase, its analysis using **Grphify** to produce a graph representation, documentation of findings in an **Obsidian vault**, and the deployment of a **CrewAI or LangGraph-based AI agent** to locate, explain, and fix a real bug — all while demonstrating measurable token efficiency compared to naive (unguided) approaches.
+This project is a course assignment (BugSleuth) requiring the exploration of an unfamiliar Python codebase, its analysis using **Grphify** to produce a graph representation, documentation of findings in an **Obsidian vault**, and the deployment of a **CrewAI or LangGraph-based AI agent** to locate, explain, and fix a real bug — all while demonstrating measurable token efficiency compared to naive (unguided) approaches.
 
 The work must be submitted as a full GitHub repository and is executed in pairs.
 

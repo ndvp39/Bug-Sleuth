@@ -1,5 +1,5 @@
 # PLAN — Architecture & Design Document
-## EX04: AI-Guided Bug Detection with Graph-Navigated Code Analysis
+## BugSleuth: AI-Guided Bug Detection with Graph-Navigated Code Analysis
 
 **Version:** 1.00  
 **Date:** 2026-06-12  
@@ -26,7 +26,7 @@ On top of these three layers sits the **AI Agent System** (CrewAI or LangGraph),
 
 ```
 +------------------+         +-------------------+
-|   Developer      |-------->|  EX04 Bug Detection|
+|   Developer      |-------->|  BugSleuth Bug Detection|
 |   (Pair team)    |         |  System            |
 +------------------+         +--------+----------+
                                        |
@@ -47,7 +47,7 @@ On top of these three layers sits the **AI Agent System** (CrewAI or LangGraph),
 ### 2.2 Level 2 — Container Diagram
 
 ```
-EX04 Bug Detection System
+BugSleuth System
 +---------------------------------------------------------------+
 |                                                               |
 |  +-------------------+    +------------------------------+   |
@@ -115,17 +115,17 @@ Agent System (CrewAI / LangGraph)
 
 | Module | Location | Responsibility |
 |---|---|---|
-| `sdk.py` | `src/<pkg>/sdk/sdk.py` | Single entry point for all business logic |
-| `gatekeeper.py` | `src/<pkg>/shared/gatekeeper.py` | Centralized API call manager, rate limiting, queue |
-| `config.py` | `src/<pkg>/shared/config.py` | Configuration loader — reads from `config/` |
-| `version.py` | `src/<pkg>/shared/version.py` | Version tracking (initial: `1.00`) |
-| `constants.py` | `src/<pkg>/constants.py` | Immutable project constants |
-| `agent_navigator.py` | `src/<pkg>/agents/` | Agent 1 implementation |
-| `agent_analyst.py` | `src/<pkg>/agents/` | Agent 2 implementation |
-| `agent_rewriter.py` | `src/<pkg>/agents/` | Agent 3 implementation |
-| `graph_service.py` | `src/<pkg>/services/` | Grphify integration and graph parsing |
-| `obsidian_service.py` | `src/<pkg>/services/` | Obsidian vault read/write operations |
-| `token_tracker.py` | `src/<pkg>/services/` | Token counting and efficiency reporting |
+| `sdk.py` | `src/bugsleuth/sdk/sdk.py` | Single entry point for all business logic |
+| `gatekeeper.py` | `src/bugsleuth/shared/gatekeeper.py` | Centralized API call manager, rate limiting, queue |
+| `config.py` | `src/bugsleuth/shared/config.py` | Configuration loader — reads from `config/` |
+| `version.py` | `src/bugsleuth/shared/version.py` | Version tracking (initial: `1.00`) |
+| `constants.py` | `src/bugsleuth/constants.py` | Immutable project constants |
+| `agent_navigator.py` | `src/bugsleuth/agents/` | Agent 1 implementation |
+| `agent_analyst.py` | `src/bugsleuth/agents/` | Agent 2 implementation |
+| `agent_rewriter.py` | `src/bugsleuth/agents/` | Agent 3 implementation |
+| `graph_service.py` | `src/bugsleuth/services/` | Grphify integration and graph parsing |
+| `obsidian_service.py` | `src/bugsleuth/services/` | Obsidian vault read/write operations |
+| `token_tracker.py` | `src/bugsleuth/services/` | Token counting and efficiency reporting |
 
 ---
 
@@ -332,7 +332,7 @@ project-root/
 | Setup overhead | Higher initial setup | Lower |
 | Recommendation (per PROJECT.md) | **Recommended** | Fallback |
 
-**Decision:** Use **Docker** for running the BugsInPy target codebase. Use `uv` for the EX04 project itself.  
+**Decision:** Use **Docker** for running the BugsInPy target codebase. Use `uv` for the BugSleuth project itself.  
 **Rationale:** PROJECT.md states "Docker is recommended" for BugsInPy. SOFTWARE_PROJECT_GUIDELINES.md mandates `uv` for the project's own Python environment.
 
 ---
@@ -349,7 +349,7 @@ project-root/
 ### 8.1 SDK Public Interface (sketch)
 
 ```python
-class EX04SDK:
+class BugSleuthSDK:
     def run_grphify(self, target_dir: str) -> GraphResult: ...
     def build_obsidian_vault(self, graph_result: GraphResult) -> VaultResult: ...
     def run_agent_workflow(self, mode: str) -> AgentResult: ...

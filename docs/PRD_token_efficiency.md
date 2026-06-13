@@ -42,7 +42,7 @@ All text the model sees at a given moment — must be kept short and signal-rich
 
 | Attribute | Specification |
 |---|---|
-| Location | `src/ex04/services/token_tracker.py` |
+| Location | `src/bugsleuth/services/token_tracker.py` |
 | Responsibility | Count tokens per LLM call; accumulate per run mode; generate report |
 | Thread safety | Token counters protected with locks (shared resource) |
 | API calls | Reads token counts from LLM API response metadata; does NOT call LLM itself |

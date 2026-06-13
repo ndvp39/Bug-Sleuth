@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from ex04.constants import EDGE_EXTRACTED
-from ex04.services.graph_builder import CodeScanner
+from bugsleuth.constants import EDGE_EXTRACTED
+from bugsleuth.services.graph_builder import CodeScanner
 
 
 @pytest.fixture()

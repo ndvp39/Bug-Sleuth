@@ -8,8 +8,8 @@ from pathlib import Path
 
 from pyvis.network import Network
 
-from ex04.constants import EDGE_AMBIGUOUS, EDGE_EXTRACTED, EDGE_INFERRED
-from ex04.services.graph_models import GraphData
+from bugsleuth.constants import EDGE_AMBIGUOUS, EDGE_EXTRACTED, EDGE_INFERRED
+from bugsleuth.services.graph_models import GraphData
 
 _NODE_COLORS = {"module": "#4A90D9", "class": "#F5A623", "function": "#7ED321"}
 _EDGE_COLORS = {

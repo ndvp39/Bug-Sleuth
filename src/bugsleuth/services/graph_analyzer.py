@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import networkx as nx
 
-from ex04.services.graph_models import GraphData
+from bugsleuth.services.graph_models import GraphData
 
 
 def _percentile_threshold(values: list[float], pct: float) -> float:

@@ -1,5 +1,5 @@
 # TODO — Tasks Document
-## EX04: AI-Guided Bug Detection with Graph-Navigated Code Analysis
+## BugSleuth: AI-Guided Bug Detection with Graph-Navigated Code Analysis
 
 **Version:** 1.00  
 **Date:** 2026-06-12  
@@ -24,8 +24,8 @@
 | 0.8 | Create `config/setup.json` (version 1.00) | Both | Critical | [x] | File valid JSON; version field present |
 | 0.9 | Create `config/rate_limits.json` (version 1.00) | Both | Critical | [x] | File valid JSON; version field present |
 | 0.10 | Create `config/logging_config.json` | Both | High | [x] | File valid JSON |
-| 0.11 | Create `src/ex04/shared/version.py` with version `1.00` | Both | Critical | [x] | `__version__ = "1.00"` defined |
-| 0.12 | Create `src/ex04/constants.py` | Both | High | [x] | All immutable constants defined here, not in source files |
+| 0.11 | Create `src/bugsleuth/shared/version.py` with version `1.00` | Both | Critical | [x] | `__version__ = "1.00"` defined |
+| 0.12 | Create `src/bugsleuth/constants.py` | Both | High | [x] | All immutable constants defined here, not in source files |
 
 ---
 
@@ -68,14 +68,14 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 3.1 | Implement `src/ex04/shared/gatekeeper.py` (ApiGatekeeper) | Both | Critical | [ ] | All external API calls go through gatekeeper; rate limits enforced; queue on overflow |
-| 3.2 | Implement `src/ex04/shared/config.py` (ConfigManager) | Both | Critical | [ ] | Loads from `config/setup.json` and `config/rate_limits.json`; validates version compatibility |
+| 3.1 | Implement `src/bugsleuth/shared/gatekeeper.py` (ApiGatekeeper) | Both | Critical | [ ] | All external API calls go through gatekeeper; rate limits enforced; queue on overflow |
+| 3.2 | Implement `src/bugsleuth/shared/config.py` (ConfigManager) | Both | Critical | [ ] | Loads from `config/setup.json` and `config/rate_limits.json`; validates version compatibility |
 | 3.3 | Implement Agent 1 — `agent_navigator.py` (repo navigation) | Both | Critical | [ ] | Clones or accesses repo; lists files; selects bug scope |
 | 3.4 | Implement Agent 2 — `agent_analyst.py` (graph analysis) | Both | Critical | [ ] | Reads `index.md` → selects suspect pages → reads `hot.md` → identifies suspect nodes |
 | 3.5 | Implement Agent 3 — `agent_rewriter.py` (code rewriting) | Both | Critical | [ ] | Fetches only suspect snippets; proposes fix; does NOT read entire codebase |
-| 3.6 | Implement `src/ex04/sdk/sdk.py` (SDK layer) | Both | Critical | [ ] | All agent operations callable through SDK; no business logic in CLI |
-| 3.7 | Implement `src/ex04/services/graph_service.py` | Both | High | [ ] | Parses `graph.json`; extracts node/edge info; identifies hub, bridge, God Nodes |
-| 3.8 | Implement `src/ex04/services/obsidian_service.py` | Both | High | [ ] | Reads/writes Obsidian vault pages; resolves internal links |
+| 3.6 | Implement `src/bugsleuth/sdk/sdk.py` (SDK layer) | Both | Critical | [ ] | All agent operations callable through SDK; no business logic in CLI |
+| 3.7 | Implement `src/bugsleuth/services/graph_service.py` | Both | High | [ ] | Parses `graph.json`; extracts node/edge info; identifies hub, bridge, God Nodes |
+| 3.8 | Implement `src/bugsleuth/services/obsidian_service.py` | Both | High | [ ] | Reads/writes Obsidian vault pages; resolves internal links |
 | 3.9 | Implement LangGraph or CrewAI workflow orchestration | Both | Critical | [ ] | Three-agent pipeline runs end-to-end in graph-guided mode |
 | 3.10 | Document agent workflow (role of each step/sub-agent) | Both | High | [ ] | Workflow documented in `README.md` and/or dedicated Obsidian page |
 | 3.11 | Document context-compression mechanisms | Both | High | [ ] | Compaction strategy described; explains how context is kept short |
@@ -108,7 +108,7 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 5.1 | Implement `src/ex04/services/token_tracker.py` | Both | Critical | [ ] | Counts tokens per LLM call; accumulates per run mode |
+| 5.1 | Implement `src/bugsleuth/services/token_tracker.py` | Both | Critical | [ ] | Counts tokens per LLM call; accumulates per run mode |
 | 5.2 | Run **naive baseline** mode (agent reads raw files without graph guidance) | Both | Critical | [ ] | Naive run completed; tokens, files read, iterations recorded |
 | 5.3 | Run **graph-guided** mode (agent uses Grphify outputs + Obsidian) | Both | Critical | [ ] | Graph-guided run completed; tokens, files read, iterations recorded |
 | 5.4 | Write `reports/tokencomparison.md` with quantitative comparison | Both | Critical | [ ] | Report includes: tokens consumed, files/units read, iterations, speed/quality comparison |

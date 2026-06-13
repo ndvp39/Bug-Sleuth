@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ex04_bugsinpy
+    container_name: bugsleuth_bugsinpy
     volumes:
       # Mount data/ so the agent (running on host) can read the checked-out code
       - ./data:/workspace

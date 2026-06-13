@@ -6,8 +6,8 @@ import ast
 import os
 from pathlib import Path
 
-from ex04.constants import EDGE_EXTRACTED
-from ex04.services.graph_models import GraphEdge, GraphNode
+from bugsleuth.constants import EDGE_EXTRACTED
+from bugsleuth.services.graph_models import GraphEdge, GraphNode
 
 
 class _FileVisitor(ast.NodeVisitor):

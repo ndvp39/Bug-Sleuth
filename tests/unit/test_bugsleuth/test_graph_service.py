@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from ex04.services.graph_service import GraphService
+from bugsleuth.services.graph_service import GraphService
 
 
 @pytest.fixture()

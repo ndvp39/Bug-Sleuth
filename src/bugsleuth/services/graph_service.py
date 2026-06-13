@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import logging
 
-from ex04.services.graph_analyzer import GraphAnalyzer
-from ex04.services.graph_builder import CodeScanner
-from ex04.services.graph_exporter import GraphExporter
-from ex04.services.graph_models import GraphData
+from bugsleuth.services.graph_analyzer import GraphAnalyzer
+from bugsleuth.services.graph_builder import CodeScanner
+from bugsleuth.services.graph_exporter import GraphExporter
+from bugsleuth.services.graph_models import GraphData
 
 logger = logging.getLogger(__name__)
 

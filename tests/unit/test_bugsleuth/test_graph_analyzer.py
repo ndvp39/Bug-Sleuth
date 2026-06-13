@@ -1,8 +1,8 @@
 """Unit tests for GraphAnalyzer."""
 
-from ex04.constants import EDGE_EXTRACTED
-from ex04.services.graph_analyzer import GraphAnalyzer, _percentile_threshold
-from ex04.services.graph_models import GraphData, GraphEdge, GraphNode
+from bugsleuth.constants import EDGE_EXTRACTED
+from bugsleuth.services.graph_analyzer import GraphAnalyzer, _percentile_threshold
+from bugsleuth.services.graph_models import GraphData, GraphEdge, GraphNode
 
 
 def _make_node(nid: str) -> GraphNode:
