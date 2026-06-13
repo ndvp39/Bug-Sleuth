@@ -99,19 +99,40 @@ result = list(tenumerate(a, start=5))
 
 ## Before/After Knowledge State
 
-### Obsidian vault changes after fix
+### Vault version history
 
-| Page | Change |
-|---|---|
-| `hot.md` | Updated: fix section confirmed correct; reproduction output added |
-| `contrib_module.md` | Updated: line 41 annotated with fix; "fixed pattern" section added |
-| `bug_report.md` (this page) | Populated with full root cause, diff, and verification |
+| Version | State | Key change |
+|---|---|---|
+| **1.00** | Pre-fix (investigation) | Bug described as open; simulated verification; `tenumerate` labelled "buggy" |
+| **1.01** | Post-fix (this version) | Fix confirmed; real agent output recorded; all pages reflect fixed state |
 
-### Graph changes after fix
+### Pages updated (v1.00 → v1.01)
 
-The fix does not change the architectural structure — same 326 nodes, same 500 edges. However:
-- The `contrib.tenumerate` → `std.tqdm` edge relationship is clarified: `start` now correctly flows to `enumerate()`, not to `tqdm_class`
-- No new nodes or communities are created by the one-line fix
+| Page | Pre-fix state | Post-fix change |
+|---|---|---|
+| `index.md` | Version 1.00; bug listed as open; `tenumerate` described as "The buggy function" | Version 1.01; fix-status banner added; node table updated to "fixed function" |
+| `hot.md` | File paths used wrong `tqdm/` prefix; root cause said "total" instead of "desc"; no fix confirmation | Paths corrected; root cause corrected (`desc`); post-fix callout + "Post-Fix State" section added with agent summary and 4-case verification table |
+| `contrib_module.md` | Node role "Buggy function — ignores `start`"; "The Buggy Function" section showed only buggy code; incorrect claim "no exception is raised" | Role updated to "Fixed function"; section replaced with "Before and After Fix" showing both states; failure modes accurately described (TypeError for start≠0) |
+| `bug_report.md` (this page) | Severity "Medium — silent, no exception"; verification section contained simulated pytest output; description said desc accepts integers without error | Severity corrected to "Medium-High"; verification replaced with real output (4 PASS cases); falsy-check explanation corrected |
+
+### Pages unchanged
+
+`architecture.md`, `god_nodes.md`, `reverse_engineering.md`, `research_questions.md`,
+`agent_workflow.md`, `context_compression.md` — these describe the static codebase
+structure and agent methodology, which are unaffected by the one-line fix.
+
+### Link changes
+
+No links were added or removed. The fix is confined to one function in one file —
+the graph topology (326 nodes, 500 edges, 26 communities) is identical before and
+after. All existing `[[wikilinks]]` remain valid.
+
+### Graph state after fix
+
+The architectural structure is unchanged — same 326 nodes, same 500 edges. The
+semantic meaning of the `contrib.tenumerate → std.tqdm` call edge is now correct:
+`start` flows to `enumerate()` not to `tqdm_class()`. No new nodes or communities
+are introduced by the one-line fix.
 
 ---
 

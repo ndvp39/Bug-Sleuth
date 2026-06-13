@@ -1,13 +1,12 @@
 # Research Questions — Answers with Evidence
-## RQ1–RQ4: Architecture, Centrality, God Nodes, Diagram Extraction
+## RQ1–RQ5: Architecture, Centrality, God Nodes, Diagram Extraction, Bug Root Cause
 
-**← [[index]] | ← [[reverse_engineering]] | → [[architecture]] | → [[god_nodes]]**
+**← [[index]] | ← [[reverse_engineering]] | → [[architecture]] | → [[god_nodes]] | → [[bug_report]]**
 
 ---
 
-> Research questions RQ5–RQ8 are answered in [[bug_report]] (RQ5) and will be
-> populated in Phase 5 token-efficiency reports (RQ6, RQ7) and Phase 6
-> extensions summary (RQ8).
+> RQ6 and RQ7 (token efficiency) will be populated in Phase 5.
+> RQ8 (extensions) will be populated in Phase 6.
 
 ---
 
@@ -156,11 +155,101 @@ The graph is always up to date with the code. Documentation rots. File trees are
 
 ---
 
+## RQ5 — What is the root cause of the selected bug, and what investigation steps led to it?
+
+### Answer — Root Cause
+
+**Bug ID:** tqdm/1  
+**Location:** `tqdm/contrib/__init__.py`, function `tenumerate()`, line 41  
+**Graph node:** `contrib.tenumerate` (Community 10)
+
+The root cause is a **positional-argument misrouting error**. `tenumerate()` wraps
+both `tqdm_class` (for the progress bar) and `enumerate()` (for indexed iteration).
+It accepts a `start` parameter that should set the enumeration start index.
+
+**Buggy line 41:**
+```python
+return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))
+```
+
+`tqdm.__init__`'s parameter order is `(iterable, desc=None, total=None, ...)`.
+Passing `start` as the second positional argument silently assigns it to `desc`
+(the bar description), not to `enumerate`. The result:
+
+| `start` value | Effect | Symptom |
+|---|---|---|
+| `0` (default) | `desc=0` is falsy — tqdm ignores it; `enumerate()` defaults to 0 | Silent correct output — bug invisible |
+| `≠ 0` | `desc=5` is truthy — tqdm calls `5[-2:]` in `format_meter` | `TypeError: 'int' object is not subscriptable` — hard crash |
+
+**The fix (one character moved):**
+```python
+return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)
+```
+
+### Why the Bug Survived Undetected
+
+Three compounding factors:
+
+1. **Default masking** — `start=0` is the default. Falsy integers are silently
+   ignored by tqdm's `desc` handling. All standard usage passes the default,
+   so the bug was invisible in normal operation.
+
+2. **Test coverage gap** — `test_enumerate` only calls `tenumerate(a, file=f)`
+   with default `start=0`. No test ever exercised a non-zero start value, so no
+   test ever triggered the crash.
+
+3. **Structural isolation** — `contrib` is a bridge node (articulation point)
+   with betweenness centrality 0.0. It sits at the periphery of all dependency
+   paths. Peripheral nodes attract less review attention and fewer cross-module
+   callers who might have caught the argument order mistake.
+
+### Investigation Steps — Graph-Guided Evidence Trail
+
+| Step | Action | Graph / vault signal | Source lines read |
+|---|---|---|---|
+| **1. Scope** | Agent 1 (Navigator) restricts search | Communities 10+17 = 14 nodes out of 326 (4.3%) | 0 |
+| **2. Identify hot zone** | `contrib` is bridge node → isolated extension cluster | `"is_bridge": true` in `graph.json` | 0 |
+| **3. Select suspect** | Agent 2 (Analyst) reads `index.md` + `hot.md` | `hot.md` names `contrib.tenumerate` as prime suspect | 0 source lines |
+| **4. LLM inference** | Agent 2 applies Five-Step Protocol | Confidence **0.99** — highest possible | 0 |
+| **5. Read snippet** | Agent 3 (Rewriter) reads 18-line function | AST extraction: lines 24–41 of `contrib/__init__.py` | **18 lines** |
+| **6. Propose fix** | Agent 3 outputs diff and explanation | Identical to correct fix — confirms reasoning | 0 additional |
+| **Total code read** | | | **18 lines / 3,831 total = 0.5%** |
+
+### Confirming Evidence
+
+**From `graph.json`:**
+```json
+{"id": "contrib",          "is_bridge": true,  "betweenness_centrality": 0.0, "community": 10}
+{"id": "contrib.tenumerate","is_bridge": false, "betweenness_centrality": 0.0, "community": 10, "line": 24}
+```
+
+**From Agent 2 output (`reports/analysis_trace.md`):**
+```
+contrib.tenumerate @ line 41  confidence=0.99
+reasoning: "`start` is passed as the second positional argument to
+`tqdm_class()` (interpreted as `desc`), not to `enumerate()`"
+```
+
+**From empirical verification:**
+```python
+# Before fix — crashes with start≠0
+list(tenumerate(range(9), start=5))
+# → TypeError: 'int' object is not subscriptable
+
+# After fix — correct output
+list(tenumerate(range(9), start=5))
+# → [(5,0),(6,1),(7,2),(8,3),(9,4),(10,5),(11,6),(12,7),(13,8)]
+```
+
+Full fix details: [[bug_report]] · Full analysis trace: `reports/analysis_trace.md`
+
+---
+
 ## Links
 
 - [[index]] — vault navigation map
 - [[architecture]] — full architectural description (RQ1 evidence)
 - [[god_nodes]] — detailed God Node analysis (RQ3 evidence)
 - [[reverse_engineering]] — step-by-step process description (RQ4 evidence)
-- [[hot]] — bug investigation (preview of RQ5)
-- [[bug_report]] — full RQ5 answer (root cause and fix)
+- [[hot]] — bug hot zone with code and fix (RQ5 context)
+- [[bug_report]] — root cause, diff, verification (RQ5 primary source)

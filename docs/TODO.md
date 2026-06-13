@@ -96,9 +96,9 @@
 | 4.4 | Verify the fix (test, run, or other proof) | Both | Critical | [x] | Verification method and output documented in `reports/buganalysis.md` |
 | 4.5 | Document before/after code change (diff) | Both | Critical | [x] | Before/after code shown clearly in bug report |
 | 4.6 | Update Obsidian vault to reflect post-fix knowledge state | Both | High | [x] | `hot.md` and relevant pages updated; new links reflect changed understanding |
-| 4.7 | Document before/after knowledge state (Obsidian changes) | Both | High | [ ] | List of added/updated pages and links documented in bug report |
-| 4.8 | Address research questions 5 in documentation | Both | High | [ ] | Root cause and investigation steps answered with evidence |
-| 4.9 | Task F extension for Task D (original extension) | Both | Medium | [ ] | One original extension (e.g., architecture before/after comparison diagram) |
+| 4.7 | Document before/after knowledge state (Obsidian changes) | Both | High | [x] | List of added/updated pages and links documented in bug report |
+| 4.8 | Address research questions 5 in documentation | Both | High | [x] | Root cause and investigation steps answered with evidence |
+| 4.9 | Task F extension for Task D (original extension) | Both | Medium | [x] | One original extension (e.g., architecture before/after comparison diagram) |
 
 ---
 

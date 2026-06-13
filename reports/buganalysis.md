@@ -331,3 +331,58 @@ test covered that case.
    function first among 6 candidates.
 4. Reading 19 lines (lines 24–42) was sufficient to confirm the misrouting.
 5. Empirical testing confirmed: `start=0` silent pass, `start≠0` TypeError.
+
+---
+
+## 10. Before / After Obsidian Knowledge State
+
+### 10.1 Vault version history
+
+| Version | Trigger | Description |
+|---|---|---|
+| **1.00** | Initial vault creation (Phase 1) | Bug described as open; investigation context only |
+| **1.01** | Post-fix update (Phase 4, task 4.6) | Fix confirmed; real agent output recorded; all pages accurate |
+
+### 10.2 Pages updated (v1.00 → v1.01)
+
+| Page | Field changed | Before (v1.00) | After (v1.01) |
+|---|---|---|---|
+| `index.md` | Vault version | `1.00` | `1.01 (post-fix)` |
+| `index.md` | Fix status | *(absent)* | `✅ FIXED — line 41 corrected` |
+| `index.md` | `tenumerate` node role | "The buggy function" | "The fixed function — `start` now correctly routed to `enumerate()`" |
+| `hot.md` | File path references | `tqdm/contrib/__init__.py` | `contrib/__init__.py` (correct repo-relative path) |
+| `hot.md` | Root cause description | "`tqdm`'s 2nd positional param is `total`" | "`tqdm`'s 2nd positional param is `desc`" (factual correction) |
+| `hot.md` | Header | No fix status | `✅ FIXED` + post-fix callout banner |
+| `hot.md` | Post-fix section | *(absent)* | Agent summary table + 4-case verification table + fixed code |
+| `contrib_module.md` | `tenumerate` node role | "Buggy function — ignores `start`" | "Fixed function — `start` now correctly routed to `enumerate()`" |
+| `contrib_module.md` | Function section title | "The Buggy Function — Line-by-Line" | "tenumerate — Before and After Fix" |
+| `contrib_module.md` | Function content | Buggy code only with annotations | Both buggy and fixed code; failure modes for each case |
+| `contrib_module.md` | Exception claim | "no `TypeError` is raised" | Corrected — `TypeError` raised when `start≠0` |
+| `bug_report.md` | Severity | "Medium — silent wrong output, no exception" | "Medium-High — silent wrong output (`start=0`); `TypeError` crash (`start≠0`)" |
+| `bug_report.md` | Verification section | Simulated pytest output (placeholder) | Real execution output — 4 PASS cases |
+| `bug_report.md` | Exception explanation | "silently accepted" | Corrected — falsy check for `start=0`, crash for `start≠0` |
+| `bug_report.md` | Knowledge state section | Placeholder text | Full before/after table with vault version history |
+
+### 10.3 Pages unchanged
+
+| Page | Reason unchanged |
+|---|---|
+| `architecture.md` | Describes static 4-layer structure — unaffected by one-line fix |
+| `god_nodes.md` | Describes `std`/`utils` centrality — no change to graph metrics |
+| `reverse_engineering.md` | Documents how diagrams were derived — methodology unchanged |
+| `research_questions.md` | RQ1–RQ4 answer graph structure questions — answers unchanged |
+| `agent_workflow.md` | Describes the LangGraph pipeline architecture — unchanged |
+| `context_compression.md` | Describes compression mechanisms — unchanged |
+
+### 10.4 Link inventory change
+
+| Metric | v1.00 | v1.01 | Delta |
+|---|---|---|---|
+| Total vault pages | 10 | 10 | 0 |
+| Total wikilinks | unchanged | unchanged | 0 |
+| Orphan pages | 0 | 0 | 0 |
+| Pages with inbound links | 10/10 | 10/10 | 0 |
+
+No links were added or removed. The fix touches one line in one file, leaving the
+graph topology (326 nodes, 500 edges, 26 communities) identical. All existing
+`[[wikilinks]]` remain valid and all pages remain reachable.
