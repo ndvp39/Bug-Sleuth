@@ -121,8 +121,8 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 6.1 | Compile all original extensions into a dedicated section in `README.md` | Both | High | [ ] | Each extension described: what it is, why it was added, what it produces |
-| 6.2 | Address research question 8 in documentation | Both | High | [ ] | Future improvements and extensions section written |
+| 6.1 | Compile all original extensions into a dedicated section in `README.md` | Both | High | [x] | Section 11 of README.md: all 5 extensions (F/A–F/E) described with what/why/produces |
+| 6.2 | Address research question 8 in documentation | Both | High | [x] | RQ8 answered in `obsidian/research_questions.md` — 5 implemented extensions documented + 6 future improvements |
 
 ---
 

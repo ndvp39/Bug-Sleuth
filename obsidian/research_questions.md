@@ -5,7 +5,80 @@
 
 ---
 
-> RQ8 (extensions) will be populated in Phase 6.
+---
+
+## RQ8 — What improvements, extensions, or additional agent mechanisms would you add next?
+
+### Part 1 — Extensions Already Implemented (Task F)
+
+Five original extensions were built beyond the minimum requirements:
+
+| Extension | File | Task | What it does |
+|---|---|---|---|
+| **F/A — Auto hot.md generator** | `src/bugsleuth/services/hot_generator.py` | 1.9 | Combines `graph.json` bridge/centrality data with `git diff --name-only` to auto-generate `hot.md` without manual file selection. Any commit hash produces a scoped hot zone in seconds. |
+| **F/B — Orphan detector** | `src/bugsleuth/services/orphan_detector.py` | 2.5 | Identifies modules with no inbound edges, no outbound edges, singleton nodes, and dangling bridges. Generates `reports/orphan_report.md`. Structural orphans predict dead code and under-tested extension seams. |
+| **F/C — Centrality-enhanced suspect ranker** | `src/bugsleuth/services/suspect_ranker.py` | 3.13 | Augments LLM confidence scores with graph metrics (betweenness centrality, bridge/hub/God Node flags) using `combined_score = confidence × (1 + 10·bc + 0.2·bridge + 0.1·hub + 0.15·god)`. Ensures structurally central nodes are not under-ranked by a low LLM confidence. |
+| **F/D — Before/after fix diagram** | `scripts/generate_fix_diagram.py` → `assets/fix_diagram.png` | 4.9 | Side-by-side matplotlib visualisation of the argument misrouting before the fix and the correct flow after. Makes the one-character bug visible without reading any code. |
+| **F/E — Token Efficiency Dashboard** | `scripts/generate_token_chart.py` → `assets/token_comparison.png` | 5.6 | 4-panel dashboard: (A) tokens per agent × mode, (B) files read per call, (C) compression layer breakdown pie, (D) agent decision matrix comparing naive vs. graph-guided identification. |
+
+---
+
+### Part 2 — Future Improvements and Extensions
+
+#### 2.1 Missing test auto-generation after fix
+
+**Problem:** The test coverage gap that allowed tqdm/1 to survive undetected — `test_enumerate` never tested `start≠0` — would still exist after the fix. Nothing prevents the same class of bug from recurring.
+
+**Extension:** After Agent 3 applies a fix, a fourth agent (Agent 4 — Test Writer) reads the fixed function and the failing test, identifies the missing parameter variation, and auto-generates the new test case. For tqdm/1 this would produce:
+
+```python
+def test_enumerate_nonzero_start():
+    with closing(StringIO()) as f:
+        assert list(tenumerate(range(9), start=5, file=f)) == list(enumerate(range(9), 5))
+```
+
+This closes the coverage gap automatically and prevents regression.
+
+#### 2.2 Impact analysis — "what breaks if X changes?"
+
+**Problem:** The current pipeline finds and fixes bugs but does not assess downstream risk. Modifying `std.tqdm.__init__` (the God Object, Community 1, 40 methods) could break all three rendering backends and all four extension modules simultaneously.
+
+**Extension:** After any fix, run an impact report that follows outbound edges from the modified node and lists all downstream nodes by community, edge type, and test coverage status. Output: `reports/impact_<node_id>.md`.
+
+#### 2.3 Incremental vault updates on code change
+
+**Problem:** The Obsidian vault is a snapshot — it reflects the codebase at the moment `graph_builder.py` last ran. After a fix, the graph topology does not change (one argument moved), but the vault content becomes stale.
+
+**Extension:** A lightweight delta-update mechanism that re-runs only the graph subgraph for nodes whose source files changed (from `git diff`), merges the new metadata into `graph.json`, and regenerates only the vault pages containing affected nodes. Full re-analysis of 326 nodes is avoided.
+
+#### 2.4 Multi-bug parallel pipeline
+
+**Problem:** The LangGraph workflow is strictly sequential (`navigate → analyse → rewrite`). For codebases with multiple known bugs (e.g., the full BugsInPy dataset), the pipeline must be run once per bug.
+
+**Extension:** A parallel LangGraph outer loop that fans out across multiple bug IDs, runs independent `analyse → rewrite` sub-graphs concurrently (subject to rate limits from `ApiGatekeeper`), and aggregates results into a single multi-bug comparison report.
+
+#### 2.5 Dynamic edge detection (runtime call graph)
+
+**Problem:** All edges in `graph.json` are `EXTRACTED` (static AST analysis). Dynamic dispatch — calls through `tqdm_class` default arguments, callbacks, decorators — is invisible to static analysis and produces `AMBIGUOUS` or missing edges.
+
+**Extension:** Instrument the test suite with a runtime tracer (Python's `sys.settrace`) to capture actual call chains during `pytest` execution. Inject the resulting dynamic edges into `graph.json` as `INFERRED` type with the test that produced them as evidence. This would make `tqdm_class` invocations visible as explicit edges in the graph.
+
+#### 2.6 Confusion matrix across multiple bug runs
+
+**Problem:** The current Agent Decision Matrix (Panel D of `assets/token_comparison.png`) compares only two modes on one bug. A single data point cannot measure agent accuracy in general.
+
+**Extension:** Run both modes across a benchmark of 10–20 known bugs from BugsInPy, record correct/incorrect identifications per mode, and compute a full confusion matrix (TP, FP, FN, TN) per mode. This would produce a statistically meaningful accuracy comparison, not just a single-case illustration.
+
+---
+
+## Links
+
+- [[index]] — vault navigation map
+- [[architecture]] — full architectural description (RQ1 evidence)
+- [[god_nodes]] — detailed God Node analysis (RQ3 evidence)
+- [[reverse_engineering]] — step-by-step process description (RQ4 evidence)
+- [[hot]] — bug hot zone with code and fix (RQ5 context)
+- [[bug_report]] — root cause, diff, verification (RQ5 primary source)
 
 ---
 
