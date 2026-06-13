@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "agent": "analyst",
+      "mode": "naive",
+      "input_tokens": 66069,
+      "output_tokens": 779,
+      "files_read": 31,
+      "timestamp": "2026-06-13T13:13:16.537329+00:00"
+    },
+    {
+      "agent": "rewriter",
+      "mode": "naive",
+      "input_tokens": 66843,
+      "output_tokens": 512,
+      "files_read": 31,
+      "timestamp": "2026-06-13T13:13:26.449503+00:00"
+    }
+  ],
+  "totals": {
+    "naive": {
+      "mode": "naive",
+      "calls": 2,
+      "input_tokens": 132912,
+      "output_tokens": 1291,
+      "total_tokens": 134203,
+      "files_read": 62
+    }
+  }
+}

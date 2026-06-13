@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "agent": "analyst",
+      "mode": "graph_guided",
+      "input_tokens": 4462,
+      "output_tokens": 644,
+      "files_read": 2,
+      "timestamp": "2026-06-13T13:17:56.796864+00:00"
+    },
+    {
+      "agent": "rewriter",
+      "mode": "graph_guided",
+      "input_tokens": 391,
+      "output_tokens": 368,
+      "files_read": 1,
+      "timestamp": "2026-06-13T13:18:01.862877+00:00"
+    }
+  ],
+  "totals": {
+    "graph_guided": {
+      "mode": "graph_guided",
+      "calls": 2,
+      "input_tokens": 4853,
+      "output_tokens": 1012,
+      "total_tokens": 5865,
+      "files_read": 3
+    }
+  }
+}

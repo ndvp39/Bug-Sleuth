@@ -108,12 +108,12 @@
 
 | # | Task | Owner | Priority | Status | Definition of Done |
 |---|---|---|---|---|---|
-| 5.1 | Implement `src/bugsleuth/services/token_tracker.py` | Both | Critical | [ ] | Counts tokens per LLM call; accumulates per run mode |
-| 5.2 | Run **naive baseline** mode (agent reads raw files without graph guidance) | Both | Critical | [ ] | Naive run completed; tokens, files read, iterations recorded |
-| 5.3 | Run **graph-guided** mode (agent uses Grphify outputs + Obsidian) | Both | Critical | [ ] | Graph-guided run completed; tokens, files read, iterations recorded |
-| 5.4 | Write `reports/tokencomparison.md` with quantitative comparison | Both | Critical | [ ] | Report includes: tokens consumed, files/units read, iterations, speed/quality comparison |
-| 5.5 | Address research questions 6 and 7 in documentation | Both | High | [ ] | Advantage of graph navigation and token savings answered with numbers |
-| 5.6 | Task F extension for Task E (original extension) | Both | Medium | [ ] | One original extension (e.g., confusion matrix of agent decisions) |
+| 5.1 | Implement `src/bugsleuth/services/token_tracker.py` | Both | Critical | [x] | Counts tokens per LLM call; accumulates per run mode |
+| 5.2 | Run **naive baseline** mode (agent reads raw files without graph guidance) | Both | Critical | [x] | Naive run completed; tokens, files read, iterations recorded |
+| 5.3 | Run **graph-guided** mode (agent uses Grphify outputs + Obsidian) | Both | Critical | [x] | Graph-guided run completed; tokens, files read, iterations recorded |
+| 5.4 | Write `reports/tokencomparison.md` with quantitative comparison | Both | Critical | [x] | Report includes: tokens consumed, files/units read, iterations, speed/quality comparison |
+| 5.5 | Address research questions 6 and 7 in documentation | Both | High | [x] | Advantage of graph navigation and token savings answered with numbers |
+| 5.6 | Task F extension for Task E (original extension) | Both | Medium | [x] | Token Efficiency Dashboard (4-panel chart: tokens/agent, files read, compression layers, decision matrix) — `assets/token_comparison.png` |
 
 ---
 

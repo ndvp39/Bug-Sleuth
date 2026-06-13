@@ -1,11 +1,10 @@
 # Research Questions — Answers with Evidence
-## RQ1–RQ5: Architecture, Centrality, God Nodes, Diagram Extraction, Bug Root Cause
+## RQ1–RQ8: Architecture, Centrality, God Nodes, Diagrams, Bug Root Cause, Token Efficiency, Extensions
 
 **← [[index]] | ← [[reverse_engineering]] | → [[architecture]] | → [[god_nodes]] | → [[bug_report]]**
 
 ---
 
-> RQ6 and RQ7 (token efficiency) will be populated in Phase 5.
 > RQ8 (extensions) will be populated in Phase 6.
 
 ---
@@ -242,6 +241,131 @@ list(tenumerate(range(9), start=5))
 ```
 
 Full fix details: [[bug_report]] · Full analysis trace: `reports/analysis_trace.md`
+
+---
+
+## RQ6 — What is the advantage of graph navigation over naive file reading for bug finding?
+
+### Answer
+
+Graph navigation provides three compounding advantages over naive linear reading:
+
+**1. Precision — the right files, not all files**
+
+The dependency graph partitions 326 nodes into 26 communities. Communities 10
+and 17 are the only ones containing `contrib` code and its paired tests — a
+4.3% slice of the codebase. The naive approach must consider all 31 source
+files; the graph-guided approach is scoped to 2 files before any LLM call.
+
+**2. Pre-computed signal — the Obsidian vault as compressed knowledge**
+
+The vault condenses structural relationships that would take an LLM thousands
+of tokens to infer from raw source:
+
+| Raw source fact | Vault encoding | Token cost |
+|---|---|---|
+| `contrib` is an articulation point | `"is_bridge": true` in hot.md | 1 token |
+| `tenumerate` is in Community 10 | Named directly in hot.md | 3 tokens |
+| `tqdm.__init__` signature order | Described in hot.md suspect block | 8 tokens |
+| All of the above from raw source | Parse std.py + utils.py + contrib | ~15,000 tokens |
+
+**3. Confidence — structured context produces higher-quality reasoning**
+
+| Mode | Top suspect confidence | Correct? |
+|------|----------------------:|--------|
+| Naive | 0.85 | No (secondary bug) |
+| Graph-guided | **0.99** | **Yes** |
+
+The naive LLM identified a real but secondary issue (numpy branch ignores
+`start`). The graph-guided LLM pinpointed the exact original bug location.
+Pre-filtered context eliminates distractor code that misleads the model.
+
+### Evidence
+
+From `reports/tokencomparison.md` and live API run logs:
+
+```
+Naive analyst  : 31 files scanned → wrong suspect (conf 0.85)
+Guided analyst : 2 vault pages → correct suspect (conf 0.99)
+```
+
+From `artifacts/graph.json`:
+```json
+{"id": "contrib", "is_bridge": true, "community": 10, "betweenness_centrality": 0.0}
+{"id": "contrib.tenumerate", "community": 10, "line": 24}
+```
+
+---
+
+## RQ7 — How many tokens does graph-guided navigation save compared to naive reading?
+
+### Answer — Quantitative Token Savings
+
+**Experiment setup:**
+
+- Same bug: tqdm/1 (`tenumerate()` argument misrouting)
+- Same model: claude-sonnet-4-6
+- Same pipeline: Agent 2 (analyst) + Agent 3 (rewriter), 2 LLM calls each
+- Same max_tokens cap: 1,024 (analyst) / 512 (rewriter)
+
+**Raw numbers from `reports/naive_tokens.json` and `reports/graph_guided_tokens.json`:**
+
+| Agent | Mode | Input | Output | Total |
+|-------|------|------:|-------:|------:|
+| analyst | naive | 66,069 | 779 | 66,848 |
+| rewriter | naive | 66,843 | 512 | 67,355 |
+| **TOTAL** | **naive** | **132,912** | **1,291** | **134,203** |
+| analyst | graph_guided | 4,462 | 644 | 5,106 |
+| rewriter | graph_guided | 391 | 368 | 759 |
+| **TOTAL** | **graph_guided** | **4,853** | **1,012** | **5,865** |
+
+**Derived metrics:**
+
+| Metric | Value |
+|--------|-------|
+| Input token reduction | 132,912 → 4,853 = **96.3%** |
+| Total token reduction | 134,203 → 5,865 = **95.6%** |
+| Token ratio (naive / guided) | **22.9×** |
+| Analyst input ratio | 66,069 / 4,462 = **14.8×** |
+| Rewriter input ratio | 66,843 / 391 = **171×** |
+| Unique files read | 31 vs **3** (10.3× fewer) |
+
+**Cost savings (claude-sonnet-4-6 at $3/MTok in, $15/MTok out):**
+
+| Mode | Cost per run |
+|------|-------------|
+| Naive | $0.418 |
+| Graph-guided | **$0.030** |
+| Saving | **$0.388 (93%)** |
+
+**Why the rewriter saving is so large (171×):**
+
+In naive mode, the full 66K-token codebase is replayed as conversation history
+for the rewriter call. In graph-guided mode, the rewriter receives only the
+18-line `tenumerate()` function extracted by `extract_snippet()` — 391 input
+tokens total. The snippet extraction is the single most impactful compression
+step in the pipeline.
+
+**Where the savings come from — layer analysis:**
+
+| Compression layer | Token saving | % of total saving |
+|---|---:|---:|
+| Community filter (31 → 2 files) | ~54,000 tokens (not sent to LLM) | 41% |
+| Vault abstraction (raw → index+hot) | ~57,000 tokens (raw source replaced) | 44% |
+| Snippet extraction (file → 18 lines) | ~66,000 tokens (rewriter context) | 50% |
+
+*(Layers overlap; percentages are of naive total, not additive)*
+
+### Interpretation
+
+The 22.9× token saving is not a side effect — it is the designed output of the
+graph-first architecture. Every token saved is a token that the LLM does not
+need to process, reducing cost, latency, and the risk of the model being
+distracted by irrelevant code. At the same time, the guided mode produced
+**higher-quality output** (0.99 vs 0.85 confidence, correct vs wrong suspect),
+showing that less context — when it is the *right* context — is strictly better.
+
+Full quantitative data: `reports/tokencomparison.md`
 
 ---
 
