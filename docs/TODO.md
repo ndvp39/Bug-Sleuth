@@ -39,12 +39,12 @@
 | 1.1 | Install and configure Grphify | Both | Critical | [x] | Grphify-equivalent runs on target codebase without errors |
 | 1.2 | Run Grphify on selected BugsInPy codebase | Both | Critical | [x] | `artifacts/graph.json` exists and is valid |
 | 1.3 | Verify `artifacts/graph.html` is produced | Both | Critical | [x] | HTML file opens in browser and shows graph |
-| 1.4 | Write `reports/GRAPHREPORT.md` | Both | Critical | [ ] | Report describes graph structure, communities, hub nodes, bridge nodes, God Nodes |
-| 1.5 | Create `obsidian/index.md` — central entry point | Both | Critical | [ ] | Describes system structure; links to all major pages; agent-navigable |
-| 1.6 | Create `obsidian/hot.md` — focused context for bug area | Both | Critical | [ ] | Covers the specific code area of the selected bug; links to suspect pages |
-| 1.7 | Create additional Obsidian pages for key components | Both | High | [ ] | At least 3 additional pages; every page links to related pages (Wikipedia-style) |
-| 1.8 | Verify all Obsidian pages are interlinked (no orphan pages) | Both | High | [ ] | Every page has at least one inbound and one outbound link |
-| 1.9 | Task F extension for Task A (original extension) | Both | Medium | [ ] | One original extension documented and implemented (e.g., auto-generate `hot.md` from `graph.json` + `git diff`) |
+| 1.4 | Write `reports/GRAPHREPORT.md` | Both | Critical | [x] | Report describes graph structure, communities, hub nodes, bridge nodes, God Nodes |
+| 1.5 | Create `obsidian/index.md` — central entry point | Both | Critical | [x] | Describes system structure; links to all major pages; agent-navigable |
+| 1.6 | Create `obsidian/hot.md` — focused context for bug area | Both | Critical | [x] | Covers the specific code area of the selected bug; links to suspect pages |
+| 1.7 | Create additional Obsidian pages for key components | Both | High | [x] | At least 3 additional pages; every page links to related pages (Wikipedia-style) |
+| 1.8 | Verify all Obsidian pages are interlinked (no orphan pages) | Both | High | [x] | Every page has at least one inbound and one outbound link |
+| 1.9 | Task F extension for Task A (original extension) | Both | Medium | [x] | One original extension documented and implemented (e.g., auto-generate `hot.md` from `graph.json` + `git diff`) |
 
 ---
 
